@@ -4,27 +4,25 @@
 
 ![Peak-aligned comparisons in the research workspace](docs/comparison.jpg)
 
-A browser research workspace with a current US indicator dashboard, 17 historical U.S. equity-decline windows, peak-aligned price comparisons, an all-month warning-signal bench, and downloadable primary-source records. No backend, runtime package, account, or model API is required.
+A warning sign can look convincing if we only check it just before a crash. I wanted to see how often the same warning appeared in months when the market didn’t fall.
+
+I compared 17 historical US market declines, lining up their peaks to see how far prices fell and how long they took to recover. The **Signal bench** tests the warning rules across all eligible months, including quiet ones.
 
 ## US health
 
-[US health](https://zulfkicar.github.io/crash-lab/#health) is the default entry point. It shows the latest completed price month, dated CAPE / curve / VIX / financial-stress observations, warning-rule states, source counts where available, prior-month changes, and nominal price drawdown. Observation basis can include the latest indicator at most one month older or require the exact price month. Missing readings are excluded from the available-reading denominator. An older observation retains its date and is never filled into the source rows.
+The [US health page](https://zulfkicar.github.io/crash-lab/#health) starts with the last complete month in the saved data. It shows market prices, valuations, the yield curve, expected volatility and financial stress. Check the date next to each reading. You can require the same month for all indicators or allow readings up to one month older.
 
-Choose an episode and the month before its local peak, peak month, or trough month. Each historical indicator uses the same month offset as the corresponding current observation. Only non-missing pairs enter rule agreement. Crossed and uncrossed states count equally, and agreement ignores magnitude. Episode selection is retrospective and crisis-selected, so resemblance supplies neither a crash probability nor a base rate. The price overlay shows twelve prior months and up to twenty-four historical future months. The current line stops at month zero. Historical future prices never enter the indicator comparison.
+Choose a decline to compare conditions before the peak, at the peak or at the low point. The dashboard checks how many signals were on or off in both periods. It skips missing readings. The comparison uses the same time gap for each indicator on both dates.
 
-Thresholds are shared with Signal bench. Its evaluation lag, date range, and future target do not redefine the health snapshot. The dashboard uses frozen monthly current-vintage sources rather than live quotes or historical publication vintages. Comparison CSVs include indicator dates, values, states, thresholds, and pair coverage.
+A close match doesn’t tell us the chance of another crash. The historical examples were chosen because prices fell. The chart also shows what happened afterwards, but those later prices aren’t part of the match.
 
 ## Run
 
-Serve this directory with any static HTTP server. Local JSON loads through fetch, so a file URL is insufficient. From this directory:
-
-```sh
-npm test
-```
+Serve the site from the portfolio root so the browser can load the data and shared files. [Local setup](../README.md#run-locally). Run `npm test` inside `crash-lab` to check the calculations.
 
 ## Pakistan / PSX
 
-[The Pakistan view](https://zulfkicar.github.io/crash-lab/#pakistan) adds adjustable stock-breadth summaries, reported KSE100 concentration, currency and reserve changes, and recorded policy-event context from read-only PakMarkets tables. It displays the supported cohort and each source cutoff. The upstream V1 remains unpublished and is not bundled. See [Pakistan methods and rebuild instructions](docs/PAKISTAN.md).
+[The Pakistan view](https://zulfkicar.github.io/crash-lab/#pakistan) adds adjustable stock-breadth summaries, reported KSE100 concentration, currency and reserve changes, and recorded policy-event context from read-only PakMarkets tables. It displays the supported cohort and each source cutoff. The full upstream dataset is not included here. See [Pakistan methods and rebuild instructions](docs/PAKISTAN.md).
 
 The imported constituent snapshots are not a continuous KSE100 level series. Market-wide Pakistani crash and future-index tests need a verified index-level source. No unofficial index substitute is constructed.
 
@@ -69,9 +67,9 @@ The checked exchange calendar covers 2026–2028 and comes from [NYSE](https://w
 
 ## Episode measurement
 
-Peak = highest monthly price in the declared peak window. Trough = lowest subsequent monthly price through the declared trough-window end. Recovery = the first later month at or above that selected local peak. An unrecovered series is right-censored at the snapshot end.
+Peak = highest monthly price in the declared peak window. Trough = lowest subsequent monthly price through the declared trough-window end. Recovery = the first later month at or above that selected local peak. If the price had not recovered by the last observation, the recovery date stays blank.
 
-The catalogue deliberately includes both major crashes and smaller corrections. Its historical windows can overlap and are not independent events. The 1937 local decline, for example, falls within the longer 1929 all-time-high drawdown. The separate automatic catalogue detects drawdowns from a running all-time high across the full price record.
+The list includes major crashes and smaller corrections. Its historical windows can overlap and are not independent events. The 1937 local decline, for example, falls within the longer 1929 all-time-high drawdown. The separate automatic catalogue detects drawdowns from a running all-time high across the full price record.
 
 Comparisons normalize each local peak to 100, showing 12 preceding and 60 following months. The table may report a recovery beyond the plotted window. Missing later history stays blank.
 
@@ -79,9 +77,13 @@ Prices are nominal monthly averages. They exclude dividend reinvestment and infl
 
 ## Signal experiment
 
-For decision month t, read the indicator at t minus the selected lag. The default is one month. A target occurs when any price in t+1 through t+H is at least D percent below the decision-month price. H defaults to 12 months and D to 20 percent. The future window labels the outcome only and never contributes to the alert.
+![With a one-month lag, September 2007 CAPE gave no alert in October. The index fell more than 20% by September 2008 and 37.1% by October 2008.](docs/signal-window.svg)
 
-A complete calendar horizon is required. Incomplete future windows are excluded uniformly, even if a target decline occurred before censoring. This avoids treating censored positive and negative observations differently.
+In October 2007 the valuation rule used September’s cyclically adjusted price-to-earnings ratio (CAPE). At 26.73, it was below the trigger of 30. The index still fell more than 20% within a year, so [the evaluator](analysis.js) counts this as a missed event. The [monthly data](data/snapshot.json) include the quiet months as well as the crashes.
+
+By default, the rule reads the previous month’s indicator. I use the current month’s price as the starting point and check whether any of the next 12 monthly prices falls at least 20% below it. You can change the delay, the number of months and the size of the decline. Later prices are used only to score the rule.
+
+A complete calendar horizon is required. I left out months without the full follow-up period, even when prices had already crossed the threshold. Otherwise a recent month could count as a hit but never as a false alarm.
 
 Illustrative defaults: CAPE at least 30, curve spread below zero, VIX at least 25, financial stress at least 1. These rules are transparent choices, not fitted or preregistered thresholds. Every eligible month is evaluated, rather than only selected catalogue episodes. Common coverage is enabled by default for identical comparison samples.
 

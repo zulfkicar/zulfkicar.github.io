@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 376" width="972" height="376" role="img" aria-labelledby="title desc">
+<title id="title">A missed signal in October 2007</title>
+<desc id="desc">September CAPE was 26.73, below the trigger of 30. Starting at the October 2007 price, the index fell 20 percent by September 2008 and finished the 12-month window down 37.1 percent.</desc>
+<rect x="0" y="0" width="972" height="376" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<text x="19" y="31" text-anchor="start" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#212531" font-weight="bold">Information at the decision</text>
+<text x="357" y="31" text-anchor="start" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#212531" font-weight="bold">Outcome over the next 12 months</text>
+<path d="M18 46 L950 46" fill="none" stroke="#212531" stroke-width="1" stroke-linejoin="round"/>
+<path d="M290 57 L290 340" fill="none" stroke="#b6bbc3" stroke-width="1" stroke-linejoin="round"/>
+<text x="19" y="84" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#325b82" font-weight="bold">September 2007</text>
+<text x="19" y="114" text-anchor="start" font-size="21" font-family="Consolas, Liberation Mono, monospace" fill="#212531">CAPE   26.73  &lt;  30</text>
+<path d="M25 136 L25 161" fill="none" stroke="#325b82" stroke-width="2" stroke-linejoin="round"/>
+<path d="M25 170 L20.68 161 L29.32 161 Z" fill="#325b82" stroke="#325b82" stroke-width="1" stroke-linejoin="round"/>
+<text x="41" y="158" text-anchor="start" font-size="16" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">One-month lag</text>
+<text x="19" y="201" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#325b82" font-weight="bold">October 2007</text>
+<text x="19" y="231" text-anchor="start" font-size="21" font-family="Georgia, DejaVu Serif, serif" fill="#212531" font-weight="bold">No valuation alert</text>
+<text x="19" y="270" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">Starting index level</text>
+<text x="19" y="300" text-anchor="start" font-size="22" font-family="Consolas, Liberation Mono, monospace" fill="#212531">1,539.66</text>
+<text x="359" y="84" text-anchor="end" font-size="16" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">0%</text>
+<path d="M374 79 L938.4 79" fill="none" stroke="#c6cbd3" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="359" y="138.5" text-anchor="end" font-size="16" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">−10%</text>
+<path d="M374 133.5 L938.4 133.5" fill="none" stroke="#c6cbd3" stroke-width="1" stroke-linejoin="round"/>
+<text x="359" y="193" text-anchor="end" font-size="16" font-family="Arial, Liberation Sans, sans-serif" fill="#ad3735">−20%</text>
+<path d="M374 188 L938.4 188" fill="none" stroke="#ad3735" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="359" y="247.5" text-anchor="end" font-size="16" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">−30%</text>
+<path d="M374 242.5 L938.4 242.5" fill="none" stroke="#c6cbd3" stroke-width="1" stroke-linejoin="round"/>
+<text x="359" y="302" text-anchor="end" font-size="16" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">−40%</text>
+<path d="M374 297 L938.4 297" fill="none" stroke="#c6cbd3" stroke-width="1" stroke-linejoin="round"/>
+<text x="374" y="322" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#212531">Oct ’07</text>
+<text x="512.6" y="322" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#212531">Jan ’08</text>
+<text x="651.2" y="322" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#212531">Apr ’08</text>
+<text x="789.8" y="322" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#212531">Jul ’08</text>
+<text x="928.4" y="322" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#212531">Oct ’08</text>
+<path d="M374.00 79.00 L420.20 106.00 L466.40 100.39 L512.60 135.95 L558.80 144.41 L605.00 157.84 L651.20 138.89 L697.40 127.30 L743.60 149.23 L789.80 178.94 L836.00 170.39 L882.20 193.23 L928.40 281.07" fill="none" stroke="#325b82" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="374" cy="79" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="420.2" cy="106" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="466.4" cy="100.39" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="512.6" cy="135.95" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="558.8" cy="144.41" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="605" cy="157.84" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="651.2" cy="138.89" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="697.4" cy="127.3" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="743.6" cy="149.23" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="789.8" cy="178.94" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="836" cy="170.39" r="4" fill="white" stroke="#325b82" stroke-width="2"/>
+<circle cx="882.2" cy="193.23" r="5" fill="#ad3735" stroke="#ad3735" stroke-width="2"/>
+<circle cx="928.4" cy="281.07" r="5" fill="#ad3735" stroke="#ad3735" stroke-width="2"/>
+<text x="395" y="213" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#ad3735" font-weight="bold">20% decline threshold</text>
+<text x="910" y="265" text-anchor="end" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#ad3735" font-weight="bold">−37.1%</text>
+<text x="19" y="362" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#58606f">The outcome uses all 12 later prices. None of them was used to decide whether to raise the alert.</text>
+</svg>

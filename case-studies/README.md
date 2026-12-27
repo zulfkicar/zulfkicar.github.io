@@ -2,17 +2,17 @@
 
 [Read the case studies](https://zulfkicar.github.io/case-studies/)
 
-Business software, automation and integrations, reliability, and analytics from operational work at Baam. These case studies describe problems, system designs, and implementation limits. They do not release workplace code or data.
+I worked on task tracking, customer support and reporting at Baam. These examples explain how the systems worked without sharing company code or records.
 
 ## Central workforce platform
 
-Tasks, time tracking, team activity, and KPIs become one management tool, while Airtable and the application continue to exchange updates.
+The team logged time against tasks in an app, but people also edited the same records in Airtable. I built the link that kept the two copies in sync.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/workforce-platform/)
 
 ### Separate the read path from the write path
 
-Baseline architecture: serialized application actions write through the Airtable client, then refresh the SQL mirror. Scheduled jobs bring external Airtable edits back into the application.
+The app sends changes to Airtable and keeps a copy in SQL for reports. A scheduled job picks up edits made directly in Airtable.
 
 ```mermaid
 flowchart TB
@@ -37,7 +37,7 @@ flowchart TB
 
 ### Follow a task action through the system
 
-The direct-write path uses the provider’s response to refresh the mirror. Database-authoritative and outbox paths are gated migration modes, discussed below.
+When Airtable confirms a change, the app uses the returned record to refresh its SQL copy. The other paths show how individual tables can move to database-first writes.
 
 ```mermaid
 sequenceDiagram
@@ -59,17 +59,17 @@ sequenceDiagram
   Note over AT,DB: Scheduled sync imports external edits
 ```
 
-**Scope:** The map shows the Airtable-first write path. SQL supports reporting and mirrored records, while database-first writes are introduced gradually. Reporting still uses a mix of data sources. Productivity and latency changes have not been benchmarked.
+**Scope:** The diagram shows Airtable receiving changes first. Some reports still draw on several sources. I didn’t measure a change in productivity or response time.
 
 ## Slack and ticketing synchronization
 
-Slack conversations and support tickets stay linked in both directions, with Airtable providing a reporting copy of the ticket records.
+Support staff could reply in Slack or in the ticketing tool. A reply from either side had to reach the same conversation, and Airtable needed a copy for reports.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/ticket-sync/)
 
 ### Conversation, ticket, and record
 
-Slack and the ticketing platform exchange messages and updates. Airtable receives ticket records for reporting. Zapier and Cloudflare Workers represent the legacy and migrated execution paths.
+Slack and the ticketing tool exchange replies. Airtable stores a separate copy for reports. The diagram shows both Zapier and Cloudflare Workers.
 
 ```mermaid
 flowchart LR
@@ -86,7 +86,7 @@ flowchart LR
 
 ### A conversation crosses the boundary
 
-A support message creates or updates a linked ticket. Replies return to the same Slack thread, while changes also update the reporting record. This sequence illustrates the flow rather than replaying a live ticket.
+An example Slack message opens or updates a ticket. The reply goes back to the same thread, and the ticket record is copied to Airtable.
 
 ```mermaid
 sequenceDiagram
@@ -106,17 +106,17 @@ sequenceDiagram
   Note over S,A: Representative contract · not a customer trace
 ```
 
-**Scope:** The diagrams simplify the integration to show the main handoffs. The wider migration’s savings are reported separately from this service. Not every workflow has moved to Workers, and the system does not promise exactly-once delivery.
+**Scope:** These savings cover several workflows, not just ticket sync. Some workflows still used Zapier. A retry could still create a duplicate.
 
 ## Support monitoring and ticket reconciliation
 
-Delayed checks catch unattended messages. Scheduled audits check channel coverage and reconcile ticket records, including failures the live checks cannot see.
+A quick check looks for support messages that nobody acknowledged. A second check compares Slack threads with the tickets saved in Airtable.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/support-monitoring/)
 
 ### Live checks and structural audits
 
-The message detector uses a per-message Durable Object. Scheduled audit state machines compare Slack and Airtable evidence and publish scorecards.
+Each message gets its own timer. Scheduled checks compare the conversations with Airtable and report gaps to the support team.
 
 ```mermaid
 flowchart TB
@@ -136,7 +136,7 @@ flowchart TB
 
 ### A long audit becomes resumable work
 
-The monthly implementation checkpoints phase and cursor state in SQLite, advances through bounded alarm ticks, then writes evidence to KV and a scorecard to Slack.
+SQLite stores the current step and the next page to read. When the job finishes, it saves the results in KV and sends a summary to Slack.
 
 ```mermaid
 flowchart TB
@@ -157,17 +157,17 @@ flowchart TB
   RESUME -. Continue .-> A
 ```
 
-**Scope:** Receipt checks are a heuristic for acknowledgment. They do not prove that every downstream record exists. Scheduled audits address coverage and record consistency, but detection accuracy and missed-ticket reduction have not been benchmarked.
+**Scope:** A missing reaction is a reason to check a conversation. It doesn’t prove that the customer went unanswered. I didn’t measure how many missed tickets the checks prevented.
 
 ## Workforce activity analytics
 
-A read-only reporting Worker turns application request logs into recognizable actions, team views, and activity patterns.
+A dashboard can make hundreds of requests while a person does nothing. I separated automatic refreshes from actions such as starting or finishing a task.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/usage-observability/)
 
 ### Aggregate on the server, explore in the browser
 
-The Worker reads request logs and employee mappings through the TiDB HTTP driver. A compact reporting payload feeds the dashboard and client-side filters.
+The Worker groups requests by action before sending the totals to the browser. The dashboard filters those totals without direct access to the database.
 
 ```mermaid
 flowchart LR
@@ -182,17 +182,17 @@ flowchart LR
   SNAP[Static snapshot producer] -. Same UI contract .-> UI
 ```
 
-**Scope:** The dashboard measures recorded application activity, not offline work or task quality. Available history depends on log retention. Employee records and production telemetry are excluded from this case study.
+**Scope:** The report describes recorded app use. It cannot measure the quality of someone’s work or what they did offline. The available dates depend on how long the logs were kept.
 
 ## Employee updates and acknowledgment tracking
 
-Scheduled announcements, reusable recipient delivery, and two acknowledgment deadlines connect communication to a follow-up process.
+A single announcement could reach the same person through their department, team and role. I combined the lists before sending it and checked later who had acknowledged it.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/employee-updates/)
 
 ### Publish, deliver, then check acknowledgment
 
-Publication and acknowledgment monitoring run as separate workflows. Recipient lists are deduplicated before delivery, while Airtable records support reminders and deadline checks.
+The first workflow sends the announcement. A separate one reads the acknowledgement records at each deadline before sending reminders.
 
 ```mermaid
 flowchart LR
@@ -207,17 +207,17 @@ flowchart LR
   D2 --> FOLLOW[Record updates and further follow-up]
 ```
 
-**Scope:** The map summarizes the configured process. One delivery path needs an end-to-end execution check because it contains an early return. Delivery and acknowledgment rates have not been measured here.
+**Scope:** One delivery branch could return early and still needs a full test. I haven’t measured the delivery or acknowledgement rate.
 
 ## Billing-request intake and completion
 
-A structured Slack submission becomes an Airtable request. A separate reaction-driven path updates the matching record when the request is completed.
+A billing message opens a request in Airtable. When a teammate marks it complete in Slack, the workflow updates the same record.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/billing-requests/)
 
 ### Two events, one operational record
 
-The message path filters, parses, looks up context, and creates a request. The reaction path filters a completion signal and updates a matching record. It records the request lifecycle; it does not execute a refund.
+The first message creates the record. A later reaction finds that record and marks it complete. Neither step sends money.
 
 ```mermaid
 flowchart LR
@@ -231,17 +231,17 @@ flowchart LR
   UPDATE --> A
 ```
 
-**Scope:** This is a request-tracking workflow, not a payment system. The parser handles the documented message format, but accuracy across arbitrary submissions has not been benchmarked.
+**Scope:** The parser expects the team’s billing template. I haven’t tested it on arbitrary messages.
 
 ## Automation failure and connection alerts
 
-A historical alerting workflow turned provider notices into Slack messages, preserving error context and links so operators could respond.
+I built a workflow that extracted the failed step and relevant links from service emails so the team could investigate from Slack.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/automation-alerts/)
 
 ### Convert provider notices into usable alerts
 
-An email trigger feeds error extraction and conditional routing before Slack notification. This is a historical workflow, not an active monitoring service.
+The workflow read the email, extracted the error and chose one of four Slack messages. It is no longer active.
 
 ```mermaid
 flowchart LR
@@ -251,17 +251,17 @@ flowchart LR
   B --> SL[Operator Slack alerts]
 ```
 
-**Scope:** This workflow is a historical implementation and is no longer enabled in the documented configuration. It demonstrates alert transformation and routing, not current monitoring coverage or automated recovery.
+**Scope:** This workflow was disabled in the last saved configuration. It describes how alerts worked at the time, not an active monitoring service.
 
 ## Escalation routing and lifecycle updates
 
-Support reactions resolve thread context, select the appropriate route, update linked records, and return a response to the conversation.
+A reaction tells the workflow what someone wants to do. The original thread tells it which support record to update.
 
 [Read the full case study](https://zulfkicar.github.io/case-studies/escalation-routing/)
 
 ### Resolve context before changing state
 
-The map groups repeated lookup, update, and response steps. Conditional paths preserve different outcomes when record context is missing or a different response is needed.
+The workflow checks the thread and the matching record before it updates a status or replies in Slack. The diagram groups repeated steps.
 
 ```mermaid
 flowchart LR
@@ -275,11 +275,11 @@ flowchart LR
   B --> ALT[Alternate Slack response paths]
 ```
 
-**Scope:** This map groups a larger handler for readability. It does not imply that every older workflow has been retired or replaced. Resolution-time and ticket-volume improvements have not been measured separately.
+**Scope:** The diagram groups repeated branches and doesn’t show the status of every older workflow. We didn’t measure a change in resolution time or ticket volume.
 
 ## Documentation coverage
 
-The reviewed configuration archive contains 48 name-tagged entries across the families below. Counts include shared work, copies, and retired or disabled definitions. They are documentation coverage, not a claim of 48 independently authored or currently deployed systems.
+The archive contains 48 workflow entries. Some are shared steps, copies or older versions, so the count is not the number of active systems.
 
 | Workflow family | Entries | Coverage |
 | --- | ---: | --- |
