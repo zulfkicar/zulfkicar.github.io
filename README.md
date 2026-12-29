@@ -1,10 +1,12 @@
-# Zulfiqar Ali’s Portfolio
+# Zulfiqar Ali · Forecasting, algorithms and software
 
 [Visit the site](https://zulfkicar.github.io/) · [Browse projects](https://zulfkicar.github.io/workbench/) · [Engineering case studies](https://zulfkicar.github.io/case-studies/)
 
-I built this site so people could try a project and see how it works. You can play a move against my chess engine, compare two market declines or trace what happens when a reply goes from Slack to Jira.
+I studied artificial intelligence at GIK and competed in the ICPC. My projects range from forecasting smog in Pakistan to finding a fair assignment of teams to debate rooms. This repository contains my portfolio site, including the interactive projects and engineering case studies.
 
-The [workbench](workbench/) groups 13 projects by topic. Search by project name or technology. Each project page includes a demo or case study and a diagram. Select a part of the diagram to read what it does.
+The [selected projects](selected-projects.mjs) link to the experiments, notebooks and source code. For a practical example, [replay a smog warning](https://zulfkicar.github.io/smog-replay/warnings.html) or [trace a RISC-V program](https://zulfkicar.github.io/risc-v-processor/).
+
+The [workbench](workbench/) has a separate set of 13 demos and case studies. You can run them in the browser and inspect how each one works.
 
 The workflow demos use simulated accounts. The workplace examples explain the systems without sharing company records. The financial projects show historical observations or clearly labelled examples.
 
@@ -20,7 +22,7 @@ Open [localhost](http://127.0.0.1:8000/). The site uses static files and needs n
 
 ## Editing the site
 
-- [Home page](index.html) and [featured projects](landing.mjs)
+- [Home page](index.html) and [featured projects](selected-projects.mjs) and [tab navigation](landing.mjs)
 - [Project descriptions](workbench/content.mjs) and [project pages](workbench/project-page.mjs)
 - [Case studies](case-studies/README.md) and [market study](crash-lab/README.md)
 

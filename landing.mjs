@@ -1,11 +1,37 @@
-const {projects,topics,escape}=await import('/workbench/content.mjs?v=20261105-curated');
-const featured={automation:['threadbridge','workforce'],ai:['unzap','crash','candles'],algorithms:['chess','fluids'],publications:[]};
-const introductions={automation:'Practical systems for the work between people and tools.',ai:'Applied intelligence, historical data and research tools you can inspect.',algorithms:'Small experiments that make computation visible.',publications:'Published work will appear here as it becomes available.'};
-const actual={candles:'/assets/products/candles.png',threadbridge:'/assets/products/threadbridge.png',unzap:'/assets/products/unzap.png'};
-const glyphs={workforce:'Tasks / Time / Teams',candles:'History → Prediction',crash:'Decline / Recovery',chess:'Search / Evaluate / Move',fluids:'Paint / Stir / Observe'};
-function heroCard(p){const image=actual[p.id]||p.image;return `<article class="featured-project" data-project="${p.id}" data-topic="${p.category}"><a class="featured-art" href="${p.href}" aria-label="Open ${escape(p.title)}">${image?`<img src="${image}" alt="${escape(p.title)} — ${actual[p.id]?'actual browser demo':'project illustration'}" width="1280" height="900" loading="lazy">`:`<span class="typographic-art"><span>${escape(glyphs[p.id]||p.kind)}</span><strong>${escape(p.title)}</strong></span>`}<span class="art-disclosure">${actual[p.id]?'Browser demo':image?'Illustration':'Interactive project'}</span></a><div class="featured-meta"><span>${escape(p.kind)}</span><a href="/workbench/#${p.id}">Inside the project ↗</a></div><h3><a href="${p.href}">${escape(p.title)}<span aria-hidden="true">↗</span></a></h3><p>${escape(p.description)}</p><p class="featured-status">${escape(p.status)}</p></article>`;}
-const showcase=document.querySelector('#selected-work');
-showcase.innerHTML=`<div class="showcase-tabs" role="tablist" aria-label="Selected work">${topics.map((t,i)=>`<button type="button" role="tab" id="tab-${t.id}" data-topic="${t.id}" aria-selected="${i===0}" aria-controls="panel-${t.id}" tabindex="${i===0?0:-1}">${escape(t.name)}</button>`).join('')}</div>${topics.map((t,i)=>`<div id="panel-${t.id}" data-topic="${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}" tabindex="0" ${i?'hidden':''}><div class="topic-introduction"><p>${introductions[t.id]}</p><span>${projects.filter(p=>p.category===t.id).length} ${t.id==='publications'?'publications':'projects'}</span></div>${featured[t.id].length?`<div class="featured-projects">${featured[t.id].map(id=>heroCard(projects.find(p=>p.id===id))).join('')}</div>`:'<div class="showcase-empty"><h3>A place for the published work.</h3><p>Publications will appear here as they become available.</p></div>'}<a class="landing-text-link" href="/workbench/?topic=${t.id}">${t.id==='publications'?'Open publication collection':'Explore the full collection'} ↗</a></div>`).join('')}`;
+import { sections } from './selected-projects.mjs?v=study-20261229';
+import { escape } from './workbench/content.mjs?v=20261105-curated';
+
+function links(p) {
+  const action = p.open ? `<a href="${escape(p.open)}">${escape(p.action)} <span aria-hidden="true">↗</span></a>` : '';
+  return `<div class="study-links">${action}<a href="${escape(p.repo)}" aria-label="Read ${escape(p.title)} on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>`;
+}
+
+function project(p) {
+  const label = escape(p.title);
+  const url = escape(p.open || p.repo);
+  const body = `<div class="study-copy"><p class="study-kind">${escape(p.type)}</p>
+      <h3><a href="${url}">${label}</a></h3>
+      <p>${escape(p.summary)}</p></div>`;
+  if (!p.image) return `<article class="study-row">${body}${links(p)}</article>`;
+  return `<article class="study-feature">
+    <a class="study-figure" href="${url}" aria-label="Open ${label}">
+      <img loading="lazy" src="/assets/studies/${escape(p.image)}" alt="${escape(p.alt)}">
+    </a>
+    ${body}${links(p)}
+  </article>`;
+}
+
+const showcase = document.querySelector('#selected-work');
+const tabs = sections.map(({name,id},i) => `<button type="button" role="tab"
+    id="tab-${id}" data-topic="${id}" aria-selected="${i===0}"
+    aria-controls="panel-${id}" tabindex="${i===0?0:-1}">${escape(name)}</button>`);
+const panels = sections.map(({items,id},i) => `<div id="panel-${id}" role="tabpanel"
+    aria-labelledby="tab-${id}" data-topic="${id}" ${i?'hidden':''}>
+    <div class="study-features">${items.filter(p=>p.image).map(project).join('')}</div>
+    ${items.filter(p=>!p.image).map(project).join('')}
+  </div>`);
+showcase.innerHTML = `<div class="showcase-tabs" role="tablist" aria-label="Selected work">${tabs.join('')}</div>${panels.join('')}`;
+
 const showcaseTabs=[...showcase.querySelectorAll('[role=tab]')];
 function selectShowcase(tab){for(const item of showcaseTabs){const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;}}
 for(const tab of showcaseTabs){tab.addEventListener('click',()=>selectShowcase(tab));tab.addEventListener('keydown',event=>{const index=showcaseTabs.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%showcaseTabs.length;else if(event.key==='ArrowLeft')next=(index+showcaseTabs.length-1)%showcaseTabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=showcaseTabs.length-1;else return;event.preventDefault();selectShowcase(showcaseTabs[next]);showcaseTabs[next].focus();});}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966 349" width="966" height="349" role="img" aria-labelledby="title desc">
+<title id="title">Equal chances for teams or for draws?</title>
+<desc id="desc">One rectangle represents one best draw. A fair coin for the two teams gives each of four draws probability one eighth and each of six one twelfth, if draws within each group are uniform. Uniform sampling over the ten complete draws gives each probability one tenth.</desc>
+<rect x="0" y="0" width="966" height="349" rx="0" fill="#fffefb" stroke="none" stroke-width="1"/>
+<text x="22" y="31" text-anchor="start" font-size="23" font-family="Times New Roman, Liberation Serif, serif" fill="#282336" font-weight="bold">Width = probability of one complete draw</text>
+<rect x="661" y="16" width="16" height="16" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="684" y="31" text-anchor="start" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#513a8b" font-weight="bold">Team 0 up</text>
+<rect x="811" y="16" width="16" height="16" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="834" y="31" text-anchor="start" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#874315" font-weight="bold">Team 2 up</text>
+<text x="23" y="102" text-anchor="start" font-size="21" font-family="Times New Roman, Liberation Serif, serif" fill="#282336" font-weight="bold">A. Team first</text>
+<text x="23" y="132" text-anchor="start" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#282336">Fair coin</text>
+<rect x="227" y="93" width="87.5" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="270.75" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/8</text>
+<rect x="316.5" y="93" width="87.5" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="360.25" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/8</text>
+<rect x="406" y="93" width="87.5" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="449.75" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/8</text>
+<rect x="495.5" y="93" width="87.5" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="539.25" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/8</text>
+<text x="405" y="82" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#513a8b" font-weight="bold">4 draws</text>
+<text x="405" y="172" text-anchor="middle" font-size="20" font-family="Arial, Liberation Sans, sans-serif" fill="#513a8b" font-weight="bold">50%</text>
+<rect x="585" y="93" width="57.67" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="613.83" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/12</text>
+<rect x="644.67" y="93" width="57.67" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="673.5" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/12</text>
+<rect x="704.33" y="93" width="57.67" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="733.17" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/12</text>
+<rect x="764" y="93" width="57.67" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="792.83" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/12</text>
+<rect x="823.67" y="93" width="57.67" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="852.5" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/12</text>
+<rect x="883.33" y="93" width="57.67" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="912.17" y="126" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/12</text>
+<text x="763" y="82" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#874315" font-weight="bold">6 draws</text>
+<text x="763" y="172" text-anchor="middle" font-size="20" font-family="Arial, Liberation Sans, sans-serif" fill="#874315" font-weight="bold">50%</text>
+<text x="23" y="234" text-anchor="start" font-size="21" font-family="Times New Roman, Liberation Serif, serif" fill="#282336" font-weight="bold">B. Draw first</text>
+<text x="23" y="264" text-anchor="start" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#282336">Ten equal chances</text>
+<rect x="227" y="225" width="69.6" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="261.8" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="298.6" y="225" width="69.6" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="333.4" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="370.2" y="225" width="69.6" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="405" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="441.8" y="225" width="69.6" height="53" rx="0" fill="#513a8b" stroke="none" stroke-width="1"/>
+<text x="476.6" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<text x="369.2" y="214" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#513a8b" font-weight="bold">4 draws</text>
+<text x="369.2" y="304" text-anchor="middle" font-size="20" font-family="Arial, Liberation Sans, sans-serif" fill="#513a8b" font-weight="bold">40%</text>
+<rect x="513.4" y="225" width="69.6" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="548.2" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="585" y="225" width="69.6" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="619.8" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="656.6" y="225" width="69.6" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="691.4" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="728.2" y="225" width="69.6" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="763" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="799.8" y="225" width="69.6" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="834.6" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<rect x="871.4" y="225" width="69.6" height="53" rx="0" fill="#874315" stroke="none" stroke-width="1"/>
+<text x="906.2" y="258" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="white" font-weight="bold">1/10</text>
+<text x="727.2" y="214" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#874315" font-weight="bold">6 draws</text>
+<text x="727.2" y="304" text-anchor="middle" font-size="20" font-family="Arial, Liberation Sans, sans-serif" fill="#874315" font-weight="bold">60%</text>
+<text x="483" y="337" text-anchor="middle" font-size="18" font-family="Times New Roman, Liberation Serif, serif" fill="#282336">In A, the draws for the selected team are equally likely. In B, all ten draws are equally likely.</text>
+</svg>

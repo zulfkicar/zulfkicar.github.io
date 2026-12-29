@@ -1,12 +1,14 @@
-# Crash Lab
-
-[Open the live lab](https://zulfkicar.github.io/crash-lab/)
-
-![Peak-aligned comparisons in the research workspace](docs/comparison.jpg)
+# Crash Lab: Comparing Market Declines and Early Warning Signals
 
 A warning sign can look convincing if we only check it just before a crash. I wanted to see how often the same warning appeared in months when the market didn’t fall.
 
 I compared 17 historical US market declines, lining up their peaks to see how far prices fell and how long they took to recover. The **Signal bench** tests the warning rules across all eligible months, including quiet ones.
+
+[Compare the declines](https://zulfkicar.github.io/crash-lab/) · [Signal experiment](#signal-experiment) · [Pakistan view](https://zulfkicar.github.io/crash-lab/#pakistan)
+
+![Historical market declines aligned at their peaks](docs/comparison.jpg)
+
+Each line starts at the peak of a different decline. Aligning them this way lets me compare the speed of the fall and the recovery, even when the events happened decades apart. I use the full monthly series for the warning experiment because these 17 examples alone leave out the false alarms.
 
 ## US health
 
