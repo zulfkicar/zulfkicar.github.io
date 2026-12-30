@@ -1,9 +1,10 @@
-import { sections } from './selected-projects.mjs?v=study-20261229';
+import { sections } from './selected-projects.mjs?v=study-20261230';
 import { escape } from './workbench/content.mjs?v=20261105-curated';
 
 function links(p) {
   const action = p.open ? `<a href="${escape(p.open)}">${escape(p.action)} <span aria-hidden="true">↗</span></a>` : '';
-  return `<div class="study-links">${action}<a href="${escape(p.repo)}" aria-label="Read ${escape(p.title)} on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>`;
+  const more = p.more ? `<a href="${escape(p.more)}">${escape(p.moreLabel)} <span aria-hidden="true">↗</span></a>` : '';
+  return `<div class="study-links">${action}${more}<a href="${escape(p.repo)}" aria-label="Read ${escape(p.title)} on GitHub">GitHub <span aria-hidden="true">↗</span></a></div>`;
 }
 
 function project(p) {
@@ -33,5 +34,39 @@ const panels = sections.map(({items,id},i) => `<div id="panel-${id}" role="tabpa
 showcase.innerHTML = `<div class="showcase-tabs" role="tablist" aria-label="Selected work">${tabs.join('')}</div>${panels.join('')}`;
 
 const showcaseTabs=[...showcase.querySelectorAll('[role=tab]')];
-function selectShowcase(tab){for(const item of showcaseTabs){const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;}}
-for(const tab of showcaseTabs){tab.addEventListener('click',()=>selectShowcase(tab));tab.addEventListener('keydown',event=>{const index=showcaseTabs.indexOf(tab);let next;if(event.key==='ArrowRight')next=(index+1)%showcaseTabs.length;else if(event.key==='ArrowLeft')next=(index+showcaseTabs.length-1)%showcaseTabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=showcaseTabs.length-1;else return;event.preventDefault();selectShowcase(showcaseTabs[next]);showcaseTabs[next].focus();});}
+function selectShowcase(tab, updateURL = true) {
+  if (updateURL) history.replaceState(history.state, '', '#projects/' + tab.dataset.topic);
+  for (const item of showcaseTabs) {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+
+for (const tab of showcaseTabs) {
+  tab.addEventListener('click', () => selectShowcase(tab));
+  tab.addEventListener('keydown', event => {
+    const index = showcaseTabs.indexOf(tab);
+    const count = showcaseTabs.length;
+    const next = {
+      ArrowRight: (index + 1) % count,
+      ArrowLeft: (index + count - 1) % count,
+      Home: 0,
+      End: count - 1
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    selectShowcase(showcaseTabs[next]);
+    showcaseTabs[next].focus();
+  });
+}
+
+function openLinkedSection() {
+  const tab = showcaseTabs.find(item => location.hash === '#projects/' + item.dataset.topic);
+  if (!tab) return;
+  selectShowcase(tab, false);
+  document.getElementById('projects').scrollIntoView({ behavior: 'instant' });
+}
+window.addEventListener('hashchange', openLinkedSection);
+openLinkedSection();

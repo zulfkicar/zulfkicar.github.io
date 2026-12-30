@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="t d">
+<title id="t">Unanswerable requests found</title><desc id="d">Correct flags: Text only: 518, CLIP: 673, SigLIP: 710</desc>
+<rect width="640" height="400" fill="#faf7fa"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="53" fill="#2c2038" font-size="34" font-weight="700" text-anchor="start">Unanswerable requests found</text>
+<text x="36" y="93" fill="#665971" font-size="24" font-weight="400" text-anchor="start">VizWiz  /  863 reviews per model</text>
+<text x="36" y="162" fill="#2c2038" font-size="25" font-weight="600" text-anchor="start">Text only</text>
+<rect x="174" y="133" width="364" height="41" fill="#dfd7e2"/>
+<rect x="174" y="133" width="218.48" height="41" fill="#723585"/>
+<text x="606" y="163" fill="#723585" font-size="28" font-weight="700" text-anchor="end">518</text>
+<text x="36" y="232" fill="#2c2038" font-size="25" font-weight="600" text-anchor="start">CLIP</text>
+<rect x="174" y="203" width="364" height="41" fill="#dfd7e2"/>
+<rect x="174" y="203" width="283.86" height="41" fill="#723585"/>
+<text x="606" y="233" fill="#723585" font-size="28" font-weight="700" text-anchor="end">673</text>
+<text x="36" y="302" fill="#2c2038" font-size="25" font-weight="600" text-anchor="start">SigLIP</text>
+<rect x="174" y="273" width="364" height="41" fill="#dfd7e2"/>
+<rect x="174" y="273" width="299.47" height="41" fill="#723585"/>
+<text x="606" y="303" fill="#723585" font-size="28" font-weight="700" text-anchor="end">710</text>
+<text x="36" y="368" fill="#2c2038" font-size="25" font-weight="600" text-anchor="start">SigLIP found 192 more than text alone.</text>
+</g>
+</svg>

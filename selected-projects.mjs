@@ -7,12 +7,14 @@ export const sections = [
       {
         "title": "Smog Replay",
         "type": "Air quality in Pakistan",
-        "summary": "The warning model caught 94% of continuing smog events but only 42% of new ones. Change the cutoff to see the missed days and false alarms.",
+        "summary": "At a 50% cutoff, my model caught 94% of continuing smog events but only 42% of new ones. Explore the misses or ask about an archived forecast.",
         "repo": "https://github.com/zulfkicar/smog-replay",
         "open": "https://zulfkicar.github.io/smog-replay/warnings.html",
         "action": "Explore warnings",
         "image": "warning-explorer.png",
-        "alt": "Warning cutoff, recorded pollution and forecast probability for one day"
+        "alt": "Warning cutoff, recorded pollution and forecast probability for one day",
+        "more": "https://zulfkicar.github.io/smog-replay/?lang=en&d=044&day=2024-08-01#ask",
+        "moreLabel": "Ask about Lahore"
       },
       {
         "title": "Stock index forecasting",
@@ -27,10 +29,12 @@ export const sections = [
       {
         "title": "Incomplete loan applications",
         "type": "AI-351 · Intro to Machine Learning",
-        "summary": "I tested whether linking events to individual offers helped flag incomplete applications, then forecast how many would arrive each week.",
+        "summary": "Does it matter which loan offer a bank cancels? I changed the links between offers and events to test whether they helped predict incomplete applications.",
         "repo": "https://github.com/zulfkicar/process-monitoring",
-        "open": "https://github.com/zulfkicar/process-monitoring/blob/main/FORECAST.md",
-        "action": "See weekly forecasts"
+        "open": "https://github.com/zulfkicar/process-monitoring/blob/main/RESULTS.md",
+        "action": "Compare offers",
+        "more": "https://github.com/zulfkicar/process-monitoring/blob/main/FORECAST.md",
+        "moreLabel": "Weekly notices"
       },
       {
         "title": "Pairs trading on the PSX",
@@ -63,22 +67,22 @@ export const sections = [
         "alt": "Ten optimal debate draws give tied teams four and six promotion chances"
       },
       {
+        "title": "Learned query optimization",
+        "type": "Databases · Join ordering",
+        "summary": "I compared five join orders on retail data. Learning saved 126 rows across 430 popular searches. One search alone saved 141.",
+        "repo": "https://github.com/zulfkicar/learned-query-optimization",
+        "open": "https://github.com/zulfkicar/learned-query-optimization#repeating-the-searches-in-later-weeks",
+        "action": "See the comparison",
+        "image": "retail-joins.svg",
+        "alt": "Weekly join rows saved compared with frequency estimates: −64, +42, −18 and +166."
+      },
+      {
         "title": "Between Moves",
         "type": "Game tree search",
         "summary": "I built a chess engine so I could pause after a move, look at the replies it considered and try another line.",
         "repo": "https://github.com/zulfkicar/between-moves",
         "open": "/playground/chess/",
-        "action": "Play chess",
-        "image": "public-demo.jpg",
-        "alt": "A chess position alongside the replies examined by the engine"
-      },
-      {
-        "title": "Learned query optimization",
-        "type": "Databases · Join ordering",
-        "summary": "Two plans returned the same 417 rows. Counting every join, one produced 760 rows and the other 7,038. The plans differed at just one step.",
-        "repo": "https://github.com/zulfkicar/learned-query-optimization",
-        "open": "https://github.com/zulfkicar/learned-query-optimization#how-one-estimate-changes-the-plan",
-        "action": "Trace the plans"
+        "action": "Play chess"
       },
       {
         "title": "Frequent itemset mining",
@@ -89,9 +93,9 @@ export const sections = [
         "action": "Read notebook"
       },
       {
-        "title": "Vehicle tracking",
+        "title": "Matching vehicle trajectories",
         "type": "Assignment algorithms",
-        "summary": "In one test the counter missed two cars, counted two others twice and got the total right.",
+        "summary": "I hid the vehicle IDs and matched positions across frames on US-101. The counter missed two cars and counted two others twice, yet the total was right.",
         "repo": "https://github.com/zulfkicar/traffic-trajectory-analysis",
         "open": "https://github.com/zulfkicar/traffic-trajectory-analysis/blob/main/study.ipynb",
         "action": "Read notebook"
@@ -102,6 +106,16 @@ export const sections = [
     "id": "vision",
     "name": "Vision & maps",
     "items": [
+      {
+        "title": "Visual question answerability",
+        "type": "VizWiz · Assistive AI",
+        "summary": "Can a photo answer the question a blind person asked about it? In 863 reviews, SigLIP found 710 unanswerable requests. A text-only model found 518.",
+        "repo": "https://github.com/zulfkicar/photo-answerability",
+        "open": "https://github.com/zulfkicar/photo-answerability/blob/main/study.ipynb",
+        "action": "Read notebook",
+        "image": "vizwiz-review.svg",
+        "alt": "Of 863 requests flagged for review, 518 were unanswerable with E5, 673 with CLIP and 710 with SigLIP."
+      },
       {
         "title": "DentalAI",
         "type": "Final-year group project",
@@ -115,12 +129,12 @@ export const sections = [
       {
         "title": "Plant disease classification",
         "type": "AI-319 · Computer Vision",
-        "summary": "We trained two networks on laboratory photos. On field images, the models often mistook one crop for another.",
+        "summary": "We trained two networks on leaf photos. In the field, supplying the crop name helped the same model recognise disease in potato leaves.",
         "repo": "https://github.com/zulfkicar/plant-disease-classification",
         "open": "https://github.com/zulfkicar/plant-disease-classification/blob/main/full/analysis.ipynb",
         "action": "Read notebook",
-        "image": "mbeya-predictions.png",
-        "alt": "Field photos of potato leaves with the two networks’ predictions"
+        "more": "https://github.com/zulfkicar/plant-disease-classification/tree/main/generalization",
+        "moreLabel": "Field results"
       },
       {
         "title": "Lahore sensor selection",
@@ -137,12 +151,6 @@ export const sections = [
         "repo": "https://github.com/zulfkicar/indus-river-change",
         "open": "https://zulfkicar.github.io/indus-river-change/",
         "action": "Compare maps"
-      },
-      {
-        "title": "Recognising disease in a known crop",
-        "type": "Computer vision study",
-        "summary": "We kept the model scores fixed and tested what changed when we supplied the crop name.",
-        "repo": "https://github.com/zulfkicar/plant-disease-classification/tree/main/generalization"
       }
     ]
   },
@@ -173,10 +181,10 @@ export const sections = [
       {
         "title": "Retirement Audit",
         "type": "Record reconciliation",
-        "summary": "Trace the difference a missing monthly credit makes to a GP Fund statement.",
+        "summary": "Compare payslip deductions with annual GP Fund statements. The audit separates a new gap from a difference carried forward and marks years it can’t compare.",
         "repo": "https://github.com/zulfkicar/sindh-retirement-audit",
         "open": "https://zulfkicar.github.io/sindh-retirement-audit/",
-        "action": "Try the demo"
+        "action": "Open the audit"
       },
       {
         "title": "Engineering at Baam",

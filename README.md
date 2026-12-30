@@ -6,6 +6,8 @@ I studied artificial intelligence at GIK and competed in the ICPC. My projects r
 
 The [selected projects](selected-projects.mjs) link to the experiments, notebooks and source code. For a practical example, [replay a smog warning](https://zulfkicar.github.io/smog-replay/warnings.html) or [trace a RISC-V program](https://zulfkicar.github.io/risc-v-processor/).
 
+In [Vision & maps](https://zulfkicar.github.io/#projects/vision), my [VizWiz notebook](https://github.com/zulfkicar/photo-answerability/blob/main/study.ipynb) compares which questions a reviewer would see with and without the photograph. In [Algorithms](https://zulfkicar.github.io/#projects/algorithms), the [retail experiment](https://github.com/zulfkicar/learned-query-optimization#repeating-the-searches-in-later-weeks) shows how one search can change whether a learned estimate pays off.
+
 The [workbench](workbench/) has a separate set of 13 demos and case studies. You can run them in the browser and inspect how each one works.
 
 The workflow demos use simulated accounts. The workplace examples explain the systems without sharing company records. The financial projects show historical observations or clearly labelled examples.

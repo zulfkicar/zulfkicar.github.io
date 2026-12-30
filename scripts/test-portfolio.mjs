@@ -3,6 +3,30 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import {architectureMap,sourceEdges} from './architecture-maps.mjs?v=20261101-r9';
 import {componentNotes} from '../case-studies/component-notes.mjs?v=20261101-r9';
+import {sections} from '../selected-projects.mjs';
+
+// Each navigation target must point to one tab with two featured studies.
+assert.equal(new Set(sections.map(s=>s.id)).size, sections.length);
+const repos = new Set();
+for (const {id, items} of sections) {
+  assert.match(id, /^[a-z][a-z0-9-]*$/);
+  assert.equal(items.filter(item=>item.image).length, 2, id);
+  for (const item of items) {
+    assert(item.title && item.type && item.summary);
+    assert(!repos.has(item.repo), item.repo);
+    repos.add(item.repo);
+    assert.match(item.repo, /^https:\/\/github\.com\/zulfkicar\//);
+    for (const [url, label] of [[item.open,item.action], [item.more,item.moreLabel]]) {
+      assert.equal(Boolean(url), Boolean(label), item.title);
+      if (url) assert.match(url, /^(?:https:\/\/|\/(?!\/))/);
+    }
+    if (item.image) {
+      assert(item.alt?.trim(), item.image);
+      const asset = new URL('../assets/studies/' + item.image, import.meta.url);
+      assert((await readFile(asset)).length > 0);
+    }
+  }
+}
 // Design identifiers must not turn the static examples into server clients.
 for (const [folder,identifier,flag] of [['workledger','workledger','WORKLEDGER_DEMO'],['client-onboarding','onboarding','FIRSTMILE_DEMO']]) {
  const config=await readFile(new URL(`../apps/${folder}/demo-config.js`,import.meta.url),'utf8');

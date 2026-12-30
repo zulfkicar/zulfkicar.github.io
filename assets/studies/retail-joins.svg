@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="t d">
+<title id="t">Join rows saved by learning</title><desc id="d">Weekly difference: frequency minus learned rows. -64, +42, -18, +166</desc>
+<rect width="640" height="400" fill="#f2f8f8"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="50" fill="#102f38" font-size="34" font-weight="700" text-anchor="start">Join rows saved by learning</text>
+<text x="36" y="88" fill="#445f65" font-size="22" font-weight="400" text-anchor="start">430 searches  /  Weeks beginning in February 2011</text>
+<path d="M36 260 H604" stroke="#668288" stroke-width="2"/>
+<rect x="68" y="260.00" width="76" height="46.08" fill="#a84420"/>
+<text x="106" y="333" fill="#a84420" font-size="26" font-weight="700" text-anchor="middle">-64</text>
+<text x="106" y="377" fill="#102f38" font-size="23" font-weight="500" text-anchor="middle">7 Feb</text>
+<rect x="210" y="229.76" width="76" height="30.24" fill="#005f70"/>
+<text x="248" y="220" fill="#005f70" font-size="26" font-weight="700" text-anchor="middle">+42</text>
+<text x="248" y="377" fill="#102f38" font-size="23" font-weight="500" text-anchor="middle">14 Feb</text>
+<rect x="352" y="260.00" width="76" height="12.96" fill="#a84420"/>
+<text x="390" y="300" fill="#a84420" font-size="26" font-weight="700" text-anchor="middle">-18</text>
+<text x="390" y="377" fill="#102f38" font-size="23" font-weight="500" text-anchor="middle">21 Feb</text>
+<rect x="494" y="140.48" width="76" height="119.52" fill="#005f70"/>
+<text x="532" y="130" fill="#005f70" font-size="26" font-weight="700" text-anchor="middle">+166</text>
+<text x="532" y="377" fill="#102f38" font-size="23" font-weight="500" text-anchor="middle">28 Feb</text>
+</g>
+</svg>
