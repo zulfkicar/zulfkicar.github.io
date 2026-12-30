@@ -17,14 +17,26 @@ export const sections = [
         "moreLabel": "Ask about Lahore"
       },
       {
+        "title": "After the Freeze",
+        "type": "ICPC · Contest forecasting",
+        "summary": "I replayed three ICPC regionals and used the first four hours of submissions to pick ten teams to watch in each contest. Of the 30 picks, 20 solved again.",
+        "repo": "https://github.com/zulfkicar/after-the-freeze",
+        "open": "https://github.com/zulfkicar/after-the-freeze/blob/main/AfterTheFreeze.ipynb",
+        "action": "Read notebook",
+        "more": "https://github.com/zulfkicar/after-the-freeze#a-commentator-has-ten-screens",
+        "moreLabel": "Try the replay",
+        "image": "final-hour.svg",
+        "alt": "Of 30 teams selected, 20 solved again. Recent attempts alone would have found about 18 and solved count alone 13, averaging over ties."
+      },
+      {
         "title": "Stock index forecasting",
         "type": "AI-341 · Deep Neural Networks",
         "summary": "I compared 19 methods on the KSE-100 and KMI-30. The best model depended on both the index and the number of days ahead.",
         "repo": "https://github.com/zulfkicar/stock-index-forecasting",
         "open": "https://github.com/zulfkicar/stock-index-forecasting/blob/main/study.ipynb",
         "action": "Read notebook",
-        "image": "comparison.png",
-        "alt": "Forecast errors against a random walk across two indices and four horizons"
+        "more": "/assets/studies/comparison.png",
+        "moreLabel": "Compare errors"
       },
       {
         "title": "Incomplete loan applications",

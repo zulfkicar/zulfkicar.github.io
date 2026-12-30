@@ -7,6 +7,11 @@ import {sections} from '../selected-projects.mjs';
 
 // Each navigation target must point to one tab with two featured studies.
 assert.equal(new Set(sections.map(s=>s.id)).size, sections.length);
+const forecast = sections.find(s => s.id === 'forecast');
+const freeze = forecast.items.find(p => p.repo === 'https://github.com/zulfkicar/after-the-freeze');
+assert.equal(freeze?.open, freeze.repo + '/blob/main/AfterTheFreeze.ipynb');
+assert.equal(freeze.more, freeze.repo + '#a-commentator-has-ten-screens');
+assert(forecast.items.some(p => p.repo.endsWith('/stock-index-forecasting') && p.open));
 const repos = new Set();
 for (const {id, items} of sections) {
   assert.match(id, /^[a-z][a-z0-9-]*$/);

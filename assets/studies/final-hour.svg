@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Who solved again in the final hour?</title>
+  <desc id="desc">Three ICPC contests, ten teams per contest. The forecast picked 20 teams who solved again, recent attempts 18.07, solved count 13, and random selection 9.93 in expectation.</desc>
+  <!-- after-the-freeze/results/watchlist.csv: site=pooled, capacity=10, hits. Each column represents one team. -->
+  <rect width="960" height="600" fill="#fcfaf2"/>
+  <g font-family="Arial, sans-serif" fill="#182934">
+    <text x="52" y="64" font-size="24" font-weight="bold" letter-spacing="3.5" fill="#176556">ICPC  /  FINAL HOUR</text>
+    <text x="52" y="134" font-family="Georgia,serif" font-size="52">Which picks solved again?</text>
+    <text x="52" y="184" font-size="29">Ten picks per contest · Three regional contests</text>
+    <g transform="translate(0,238)">
+      <text x="52" y="28" font-size="30" font-weight="bold">Forecast</text>
+      <rect x="258" width="558" height="35" rx="3" fill="#edeae1"/>
+      <rect x="258" width="372.000" height="35" rx="3" fill="#087961"/>
+      <path stroke="#fcfaf2" stroke-width="3" d="M276.6 0v35M295.2 0v35M313.8 0v35M332.4 0v35M351.0 0v35M369.6 0v35M388.2 0v35M406.8 0v35M425.4 0v35M444.0 0v35M462.6 0v35M481.2 0v35M499.8 0v35M518.4 0v35M537.0 0v35M555.6 0v35M574.2 0v35M592.8 0v35M611.4 0v35M630.0 0v35M648.6 0v35M667.2 0v35M685.8 0v35M704.4 0v35M723.0 0v35M741.6 0v35M760.2 0v35M778.8 0v35M797.4 0v35"/>
+      <text x="912" y="28" font-weight="bold" font-size="31" text-anchor="end">20</text>
+    </g>
+    <g transform="translate(0,309)">
+      <text x="52" y="28" font-size="30">Recent tries</text>
+      <rect x="258" width="558" height="35" rx="3" fill="#edeae1"/>
+      <rect x="258" width="336.129" height="35" rx="3" fill="#687c91"/>
+      <path stroke="#fcfaf2" stroke-width="3" d="M276.6 0v35M295.2 0v35M313.8 0v35M332.4 0v35M351.0 0v35M369.6 0v35M388.2 0v35M406.8 0v35M425.4 0v35M444.0 0v35M462.6 0v35M481.2 0v35M499.8 0v35M518.4 0v35M537.0 0v35M555.6 0v35M574.2 0v35M592.8 0v35M611.4 0v35M630.0 0v35M648.6 0v35M667.2 0v35M685.8 0v35M704.4 0v35M723.0 0v35M741.6 0v35M760.2 0v35M778.8 0v35M797.4 0v35"/>
+      <text x="912" y="28" font-weight="bold" font-size="31" text-anchor="end">18.07</text>
+    </g>
+    <g transform="translate(0,380)">
+      <text x="52" y="28" font-size="30">Solved count</text>
+      <rect x="258" width="558" height="35" rx="3" fill="#edeae1"/>
+      <rect x="258" width="241.800" height="35" rx="3" fill="#687c91"/>
+      <path stroke="#fcfaf2" stroke-width="3" d="M276.6 0v35M295.2 0v35M313.8 0v35M332.4 0v35M351.0 0v35M369.6 0v35M388.2 0v35M406.8 0v35M425.4 0v35M444.0 0v35M462.6 0v35M481.2 0v35M499.8 0v35M518.4 0v35M537.0 0v35M555.6 0v35M574.2 0v35M592.8 0v35M611.4 0v35M630.0 0v35M648.6 0v35M667.2 0v35M685.8 0v35M704.4 0v35M723.0 0v35M741.6 0v35M760.2 0v35M778.8 0v35M797.4 0v35"/>
+      <text x="912" y="28" font-weight="bold" font-size="31" text-anchor="end">13</text>
+    </g>
+    <g transform="translate(0,451)">
+      <text x="52" y="28" font-size="30">Random</text>
+      <rect x="258" width="558" height="35" rx="3" fill="#edeae1"/>
+      <rect x="258" width="184.778" height="35" rx="3" fill="#687c91"/>
+      <path stroke="#fcfaf2" stroke-width="3" d="M276.6 0v35M295.2 0v35M313.8 0v35M332.4 0v35M351.0 0v35M369.6 0v35M388.2 0v35M406.8 0v35M425.4 0v35M444.0 0v35M462.6 0v35M481.2 0v35M499.8 0v35M518.4 0v35M537.0 0v35M555.6 0v35M574.2 0v35M592.8 0v35M611.4 0v35M630.0 0v35M648.6 0v35M667.2 0v35M685.8 0v35M704.4 0v35M723.0 0v35M741.6 0v35M760.2 0v35M778.8 0v35M797.4 0v35"/>
+      <text x="912" y="28" font-weight="bold" font-size="31" text-anchor="end">9.93</text>
+    </g>
+    <path d="M52 518H912" stroke="#bebbb1"/>
+    <text x="52" y="561" font-size="24" fill="#485b63">Out of 30 picks. Ties and random draws are averaged.</text>
+  </g>
+</svg>

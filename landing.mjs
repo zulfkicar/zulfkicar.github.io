@@ -1,4 +1,4 @@
-import { sections } from './selected-projects.mjs?v=study-20261230';
+import { sections } from './selected-projects.mjs?v=freeze-20261230';
 import { escape } from './workbench/content.mjs?v=20261105-curated';
 
 function links(p) {
