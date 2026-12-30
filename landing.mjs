@@ -1,4 +1,4 @@
-import { sections } from './selected-projects.mjs?v=cards-20261230';
+import { sections } from './selected-projects.mjs?v=svg-concepts-20261231';
 import { escape } from './workbench/content.mjs?v=20261105-curated';
 
 function links(p) {

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="500" viewBox="0 0 660 500" role="img" aria-labelledby="uz-title uz-desc">
+  <title id="uz-title">Unzap — Zapier-to-Code Compiler concept</title>
+  <desc id="uz-desc">Forest-green schematic showing a Zapier JSON export validated by static DAG contracts that block unsupported actions, compiled by a fine-tuned 7B translator in a deterministic fixture loop into standalone workflow.mjs code running on an AES-256-GCM encrypted SQLite WAL runtime that holds uncertain writes on timeout.</desc>
+  <defs>
+    <marker id="uz-arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#6ee0b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uz-arr-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#efb860" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Deep forest-green canvas (Unzap's own palette) -->
+  <rect width="660" height="500" rx="16" fill="#0d1915"/>
+  <rect x="24" y="20" width="612" height="32" rx="8" fill="#142720" stroke="#224035"/>
+  <text x="40" y="40" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6ee0b8" letter-spacing="0.5">u/ UNZAP · STATIC DAG COMPILER + 7B TRANSLATOR + WAL RUNTIME</text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M214 122 V153" stroke="#6ee0b8" marker-end="url(#uz-arr-em)"/>
+    <path d="M386 190 H435" stroke="#efb860" marker-end="url(#uz-arr-am)"/>
+    <path d="M214 226 V261" stroke="#6ee0b8" marker-end="url(#uz-arr-em)"/>
+    <!-- Retry loop from Fixture Check back to 7B Compiler -->
+    <path d="M386 300 H435" stroke="#6ee0b8" marker-end="url(#uz-arr-em)"/>
+    <path d="M532 264 V246 H344 V261" stroke="#efb860" stroke-dasharray="4 4" marker-end="url(#uz-arr-am)"/>
+    <path d="M214 338 V377" stroke="#6ee0b8" marker-end="url(#uz-arr-em)"/>
+    <path d="M386 420 H435" stroke="#efb860" marker-end="url(#uz-arr-am)"/>
+  </g>
+
+  <!-- Stage 1: Zapier JSON Export -->
+  <g>
+    <rect x="38" y="70" width="348" height="52" rx="11" fill="#152620" stroke="#2a4a3e" stroke-width="1.5"/>
+    <rect x="52" y="82" width="28" height="28" rx="7" fill="#1e382e"/>
+    <text x="66" y="101" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#6ee0b8" text-anchor="middle">{}</text>
+    <text x="92" y="95" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#edf8f3">Zapier JSON / ZIP Export</text>
+    <text x="92" y="112" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#89bca8">ancestor refs · typed paths · no eval()</text>
+  </g>
+
+  <!-- Stage 2: Static DAG & Contract Gate -->
+  <g>
+    <rect x="38" y="156" width="348" height="70" rx="11" fill="#152620" stroke="#2f5848" stroke-width="1.6"/>
+    <rect x="52" y="175" width="32" height="32" rx="8" fill="#1e382e"/>
+    <path d="M68 181 l9 3.5 v5.5 c0 5-3.8 8.8-9 10.5 c-5.2-1.7-9-5.5-9-10.5 v-5.5 z" fill="none" stroke="#6ee0b8" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M64.5 191 l2.5 2.5 5-5" fill="none" stroke="#6ee0b8" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="96" y="185" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#edf8f3">Static DAG &amp; Contract Gate</text>
+    <text x="96" y="204" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#9ac6b5">Validates reachability, branches &amp; schemas</text>
+    <text x="96" y="219" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#6ee0b8">refuses unknown actions explicitly</text>
+  </g>
+
+  <!-- Block & Review (right) -->
+  <g>
+    <rect x="438" y="160" width="186" height="60" rx="11" fill="#2b2113" stroke="#ba822b" stroke-width="1.6"/>
+    <circle cx="460" cy="190" r="9.5" fill="none" stroke="#efb860" stroke-width="1.7"/>
+    <path d="M454 184 l12 12" stroke="#efb860" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="480" y="186" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#fce8c5">Block &amp; Review</text>
+    <text x="480" y="204" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d9ab62">human mapping gate</text>
+  </g>
+
+  <!-- Stage 3: 7B Translator + Compiler -->
+  <g>
+    <rect x="38" y="264" width="348" height="74" rx="11" fill="#133128" stroke="#3aa884" stroke-width="1.8"/>
+    <rect x="52" y="285" width="32" height="32" rx="8" fill="#1c473a"/>
+    <text x="68" y="306" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#6ee0b8" text-anchor="middle">&lt;/&gt;</text>
+    <text x="96" y="292" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#edf8f3">7B Translator + JS Compiler</text>
+    <text x="96" y="311" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#9cd8c3">Emits standalone export workflow(input, ctx)</text>
+    <text x="96" y="328" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#6ee0b8">78/80 conversions · 19/20 refusals</text>
+  </g>
+
+  <!-- Deterministic Fixtures (right) -->
+  <g>
+    <rect x="438" y="268" width="186" height="64" rx="11" fill="#152620" stroke="#3aa884" stroke-width="1.6"/>
+    <circle cx="460" cy="300" r="10" fill="#1e493b"/>
+    <path d="M455 300 l3.5 3.5 6.5-7" fill="none" stroke="#6ee0b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="480" y="295" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#edf8f3">Mock Fixtures</text>
+    <text x="480" y="313" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#89bca8">exact receipt diff</text>
+  </g>
+
+  <!-- Stage 4: SQLite WAL Runtime + Vault -->
+  <g>
+    <rect x="38" y="380" width="348" height="84" rx="12" fill="#133128" stroke="#3aa884" stroke-width="1.8"/>
+    <rect x="52" y="402" width="34" height="34" rx="8" fill="#1c473a"/>
+    <ellipse cx="69" cy="412" rx="9" ry="3" fill="none" stroke="#6ee0b8" stroke-width="1.6"/>
+    <path d="M60 412 v13 c0 2 4 3.2 9 3.2 s9-1.2 9-3.2 v-13" fill="none" stroke="#6ee0b8" stroke-width="1.6"/>
+    <text x="98" y="409" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#edf8f3">SQLite WAL + AES-256-GCM</text>
+    <text x="98" y="428" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#9cd8c3">Claims idempotency before external calls</text>
+    <rect x="98" y="438" width="102" height="16" rx="4" fill="#1d493b"/>
+    <text x="149" y="449.5" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#7be5c0" text-anchor="middle">Workers · Node</text>
+    <rect x="208" y="438" width="126" height="16" rx="4" fill="#1d493b"/>
+    <text x="271" y="449.5" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#7be5c0" text-anchor="middle">−50% Zapier tasks</text>
+  </g>
+
+  <!-- Hold on Timeout (right) -->
+  <g>
+    <rect x="438" y="390" width="186" height="62" rx="11" fill="#2b2113" stroke="#ba822b" stroke-width="1.6"/>
+    <circle cx="460" cy="421" r="9" fill="none" stroke="#efb860" stroke-width="1.7"/>
+    <path d="M460 416 v5 l3.5 2" fill="none" stroke="#efb860" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="480" y="416" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#fce8c5">Uncertain Hold</text>
+    <text x="480" y="434" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d9ab62">verify receipt first</text>
+  </g>
+
+  <!-- Edge labels -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600" text-anchor="middle">
+    <text x="411" y="182" fill="#efb860">invalid</text>
+    <text x="466" y="241" fill="#efb860">retry on fail</text>
+    <text x="411" y="411" fill="#efb860">timeout</text>
+  </g>
+</svg>

@@ -43,8 +43,8 @@ export const sections = [
         "repo": "https://github.com/zulfkicar/sindh-retirement-audit",
         "open": "https://zulfkicar.github.io/sindh-retirement-audit/",
         "action": "Open the audit",
-        "image": "retirement-audit.png",
-        "alt": "GP Fund Audit interface reconciling payroll deductions, grade changes, and annual statement balances."
+        "image": "retirement-audit-concept.svg",
+        "alt": "Temporal ledger reconciliation diagram separating consecutive full fiscal years (verified zero variance) from missing or partial years (null new-gap guard)."
       },
       {
         "title": "Engineering at Baam",
@@ -71,8 +71,8 @@ export const sections = [
         "action": "Explore warnings",
         "more": "https://zulfkicar.github.io/smog-replay/?lang=en&d=044&day=2024-08-01#ask",
         "moreLabel": "Ask about Lahore",
-        "image": "warning-explorer.png",
-        "alt": "Warning cutoff, recorded pollution and forecast probability for one day."
+        "image": "smog-replay-concept.svg",
+        "alt": "PM2.5 time-series crossing 75 micrograms per cubic meter, showing 94% continuation recall versus 42% new-onset recall across 2,096 forecasts."
       },
       {
         "title": "After the Freeze",
@@ -125,8 +125,8 @@ export const sections = [
         "repo": "https://github.com/zulfkicar/zulfkicar.github.io/tree/main/crash-lab",
         "open": "/crash-lab/",
         "action": "Compare declines",
-        "image": "crash-lab.jpg",
-        "alt": "Crash Lab interface comparing historical market drawdowns, recoveries, and warning signals."
+        "image": "crash-lab-concept.svg",
+        "alt": "Historical drawdown curve comparing pre-crash warning signals against quiet-month misfires with strict lag and censored incomplete horizons."
       }
     ]
   },
@@ -141,8 +141,8 @@ export const sections = [
         "repo": "https://github.com/zulfkicar/DentalAI",
         "open": "https://huggingface.co/spaces/zulfkicar/DentalAI",
         "action": "Try the workbench",
-        "image": "synthetic-workbench.png",
-        "alt": "DentalAI workbench showing lateral cephalogram landmarks, ANB angle construction, and magnified point editing."
+        "image": "dentalai-concept.svg",
+        "alt": "DentalAI concept: browser Part 10 DICOM allowlist rebuilder, pixel-hash cohort checks, four-model Swin/ConvNeXt ensemble, and ANB sensitivity where a 2.5 mm A-point edit flips Class II to Class I."
       },
       {
         "title": "Visual question answerability",
@@ -171,8 +171,8 @@ export const sections = [
         "repo": "https://github.com/zulfkicar/between-moves",
         "open": "/playground/chess/",
         "action": "Play chess",
-        "image": "chess-board.jpg",
-        "alt": "Between Moves browser chess interface showing the board alongside candidate continuations and search traces."
+        "image": "chess-search-concept.svg",
+        "alt": "Alpha-beta minimax search tree showing the principal variation, beta-cutoff pruned subtree, transposition table cache hit, and exact endgame tablebase lookups."
       }
     ]
   },
@@ -199,8 +199,8 @@ export const sections = [
         "repo": "https://github.com/zulfkicar/risc-v-processor",
         "open": "https://zulfkicar.github.io/risc-v-processor/",
         "action": "Run simulator",
-        "image": "pipeline.png",
-        "alt": "Five-stage RISC-V processor pipeline trace stepping through a 13-instruction countdown."
+        "image": "riscv-pipeline-concept.svg",
+        "alt": "Five-stage RISC-V pipeline timing diagram showing IF, ID, EX, MEM, and WB stages, EX-to-EX data forwarding, and a hazard stall bubble across 22 cycles."
       },
       {
         "title": "Frequent itemset mining",

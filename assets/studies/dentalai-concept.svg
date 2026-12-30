@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="da-title da-desc">
+  <title id="da-title">DentalAI — Privacy-First DICOM Ingestion and Cephalometric Landmark Geometry</title>
+  <desc id="da-desc">Concept diagram showing browser-side Part 10 DICOM allowlist rebuilding and pixel-hash deduplication feeding a four-model Swin and ConvNeXt ensemble predicting 19 anatomical landmarks, illustrating how a 2.5 millimeter shift at A-point changes the ANB angle from 5.74 to 2.80 degrees and flips Class II to Class I.</desc>
+  <defs>
+    <marker id="da-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#85c4e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Clinical radiograph-dark canvas -->
+  <rect width="660" height="412" rx="14" fill="#0d1520"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#85c4e8" letter-spacing="0.7">DENTALAI · BS AI FYP (GIK &amp; AKUH) · PRIVACY-FIRST CEPHALOMETRY</text>
+
+  <!-- Left column: 3 Data & Model Pillars -->
+  <g>
+    <!-- Pillar 1: Browser DICOM Rebuilder -->
+    <rect x="28" y="58" width="292" height="90" rx="11" fill="#142030" stroke="#2c4966" stroke-width="1.6"/>
+    <rect x="42" y="74" width="32" height="32" rx="8" fill="#1b344d"/>
+    <path d="M58 80 l9 3.5 v5.5 c0 5-3.8 8.8-9 10.5 c-5.2-1.7-9-5.5-9-10.5 v-5.5 z" fill="none" stroke="#85c4e8" stroke-width="1.6"/>
+    <text x="86" y="88" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="650" fill="#eef6fc">Browser DICOM Allowlist</text>
+    <text x="86" y="107" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#9db6cc">Rebuilds pixel-only Part 10 before upload</text>
+    <text x="42" y="135" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#70b9e2">strips metadata · masks high-bit overlays</text>
+
+    <!-- Pillar 2: Pixel-Hash Split Audit -->
+    <rect x="28" y="166" width="292" height="90" rx="11" fill="#142030" stroke="#2c4966" stroke-width="1.6"/>
+    <rect x="42" y="182" width="32" height="32" rx="8" fill="#233042"/>
+    <text x="58" y="203" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#eac798" text-anchor="middle">#</text>
+    <text x="86" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="650" fill="#eef6fc">Leak-Proof Cohort Contracts</text>
+    <text x="86" y="215" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#9db6cc">SHA-256 pixel audit caught 3 ISBI overlaps</text>
+    <text x="42" y="243" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#eac798">7-scanner holdouts · multi-reader heads</text>
+
+    <!-- Pillar 3: Ensemble + Provenance -->
+    <rect x="28" y="274" width="292" height="106" rx="11" fill="#132926" stroke="#2c826f" stroke-width="1.7"/>
+    <text x="44" y="300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="650" fill="#e8fbf3">2× Swin + 2× ConvNeXt Ensemble</text>
+    <text x="44" y="320" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#95d5be">Preserves Junior, Senior &amp; Midpoint targets</text>
+    <rect x="44" y="334" width="124" height="30" rx="6" fill="#1b3f39"/>
+    <text x="106" y="353" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7be0c0" text-anchor="middle">85.2% ≤ 2 mm</text>
+    <rect x="176" y="334" width="128" height="30" rx="6" fill="#2c2519" stroke="#9e742c"/>
+    <text x="240" y="353" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#f0c881" text-anchor="middle">ANB 79 vs 81</text>
+  </g>
+
+  <!-- Connector arrow to geometric visual -->
+  <path d="M320 212 H346" fill="none" stroke="#85c4e8" stroke-width="2" marker-end="url(#da-arr)"/>
+
+  <!-- Right column: Clean Cephalometric Geometry Visual (No UI!) -->
+  <rect x="350" y="58" width="282" height="322" rx="12" fill="#121b28" stroke="#2d435b" stroke-width="1.6"/>
+  <text x="368" y="84" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#85c4e8">GEOMETRIC SENSITIVITY · ANB ANGLE</text>
+
+  <!-- Stylized lateral profile contour -->
+  <path d="M412 106 C460 100, 520 112, 542 146 C552 162, 560 184, 574 202 C564 210, 558 218, 562 232 C550 242, 548 256, 552 270 C542 284, 528 292, 504 294 L424 282" fill="none" stroke="#2c4159" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Cephalometric reference lines: S -> N, N -> A (original & shifted), N -> B -->
+  <line x1="424" y1="168" x2="546" y2="152" stroke="#537294" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <!-- N -> A original (Class II) -->
+  <line x1="546" y1="152" x2="564" y2="234" stroke="#f0a856" stroke-width="2.2"/>
+  <!-- N -> A shifted 2.5mm left (Class I) -->
+  <line x1="546" y1="152" x2="540" y2="234" stroke="#6ee0b8" stroke-width="2.4"/>
+  <!-- N -> B -->
+  <line x1="546" y1="152" x2="528" y2="274" stroke="#85c4e8" stroke-width="2"/>
+
+  <!-- 2.5mm shift arrow -->
+  <path d="M562 234 H546" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Landmarks -->
+  <circle cx="424" cy="168" r="4.5" fill="#85c4e8"/><text x="410" y="172" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#a8d5f0" text-anchor="end">S</text>
+  <circle cx="546" cy="152" r="5" fill="#85c4e8"/><text x="560" y="150" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#a8d5f0">N</text>
+  <circle cx="564" cy="234" r="5" fill="#f0a856"/><text x="576" y="238" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f0a856">A</text>
+  <circle cx="540" cy="234" r="5" fill="#6ee0b8"/><text x="526" y="238" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#6ee0b8" text-anchor="end">A′</text>
+  <circle cx="528" cy="274" r="4.5" fill="#85c4e8"/><text x="514" y="280" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#a8d5f0" text-anchor="end">B</text>
+
+  <!-- Callout box at bottom of geometry card -->
+  <rect x="366" y="308" width="250" height="58" rx="9" fill="#182334" stroke="#2c425c"/>
+  <text x="380" y="330" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="650" fill="#eef6fc">2.5 mm edit to A-point:</text>
+  <text x="380" y="351" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#f0a856">5.74° (II)</text>
+  <text x="462" y="351" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#8ba3bc">→</text>
+  <text x="480" y="351" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#6ee0b8">2.80° (I)</text>
+</svg>

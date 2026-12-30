@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="rv-title rv-desc">
+  <title id="rv-title">RISC-V Processor — Five-Stage Pipeline with Forwarding and Stalls</title>
+  <desc id="rv-desc">Hardware timing diagram illustrating a five-stage pipelined RISC-V processor executing instructions across IF, ID, EX, MEM, and WB stages, showing an EX-to-EX data forwarding bypass and a load-use pipeline stall bubble.</desc>
+  <defs>
+    <marker id="rv-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#6ee0b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Dark silicon-emerald canvas -->
+  <rect width="660" height="412" rx="14" fill="#0d1514"/>
+
+  <!-- Header -->
+  <text x="30" y="40" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#6ee0b8" letter-spacing="0.8">CE-222 · RISC-V RV32I · SINGLE-CYCLE VS. 5-STAGE PIPELINE</text>
+  <text x="30" y="68" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="650" fill="#ebf7f3">Data forwarding, load-use stalls &amp; branch flushes</text>
+
+  <!-- Timing grid container -->
+  <rect x="30" y="90" width="600" height="226" rx="12" fill="#131e1c" stroke="#233935" stroke-width="1.5"/>
+
+  <!-- Cycle header row -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#7aa196" text-anchor="middle">
+    <text x="108" y="116" text-anchor="start">INSTRUCTION</text>
+    <text x="234" y="116">C1</text>
+    <text x="290" y="116">C2</text>
+    <text x="346" y="116">C3</text>
+    <text x="402" y="116">C4</text>
+    <text x="458" y="116">C5</text>
+    <text x="514" y="116">C6</text>
+    <text x="570" y="116">C7</text>
+  </g>
+  <line x1="30" y1="128" x2="630" y2="128" stroke="#203330" stroke-width="1"/>
+
+  <!-- Row 1: addi x1, x0, 3 -->
+  <text x="46" y="160" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#d9ece6">addi x1, x0, 3</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="210" y="140" width="48" height="28" rx="6" fill="#1e3142" stroke="#426b8c"/><text x="234" y="158" fill="#a8d4f5">IF</text>
+    <rect x="266" y="140" width="48" height="28" rx="6" fill="#252946" stroke="#626bb0"/><text x="290" y="158" fill="#c7cbf9">ID</text>
+    <rect x="322" y="140" width="48" height="28" rx="6" fill="#163b32" stroke="#3aa884"/><text x="346" y="158" fill="#7be5c0">EX</text>
+    <rect x="378" y="140" width="48" height="28" rx="6" fill="#2e2718" stroke="#a67c30"/><text x="402" y="158" fill="#f0c87d">MEM</text>
+    <rect x="434" y="140" width="48" height="28" rx="6" fill="#261f33" stroke="#856ab8"/><text x="458" y="158" fill="#d4c3f7">WB</text>
+  </g>
+
+  <!-- Row 2: addi x1, x1, -1 (uses EX->EX forwarding!) -->
+  <text x="46" y="210" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#d9ece6">addi x1, x1, -1</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="266" y="190" width="48" height="28" rx="6" fill="#1e3142" stroke="#426b8c"/><text x="290" y="208" fill="#a8d4f5">IF</text>
+    <rect x="322" y="190" width="48" height="28" rx="6" fill="#252946" stroke="#626bb0"/><text x="346" y="208" fill="#c7cbf9">ID</text>
+    <rect x="378" y="190" width="48" height="28" rx="6" fill="#163b32" stroke="#3aa884"/><text x="402" y="208" fill="#7be5c0">EX</text>
+    <rect x="434" y="190" width="48" height="28" rx="6" fill="#2e2718" stroke="#a67c30"/><text x="458" y="208" fill="#f0c87d">MEM</text>
+    <rect x="490" y="190" width="48" height="28" rx="6" fill="#261f33" stroke="#856ab8"/><text x="514" y="208" fill="#d4c3f7">WB</text>
+  </g>
+
+  <!-- EX -> EX Forwarding Arc -->
+  <path d="M358 168 C366 180, 384 176, 392 188" fill="none" stroke="#6ee0b8" stroke-width="2.2" marker-end="url(#rv-arr)"/>
+
+  <!-- Row 3: bne x1, x0, loop (with a STALL / FLUSH bubble!) -->
+  <text x="46" y="264" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#d9ece6">bne  x1, x0, L</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="322" y="244" width="48" height="28" rx="6" fill="#1e3142" stroke="#426b8c"/><text x="346" y="262" fill="#a8d4f5">IF</text>
+    <rect x="378" y="244" width="48" height="28" rx="6" fill="#3a211d" stroke="#c96557" stroke-dasharray="4 3"/><text x="402" y="262" fill="#f5a59a">STALL</text>
+    <rect x="434" y="244" width="48" height="28" rx="6" fill="#252946" stroke="#626bb0"/><text x="458" y="262" fill="#c7cbf9">ID</text>
+    <rect x="490" y="244" width="48" height="28" rx="6" fill="#163b32" stroke="#3aa884"/><text x="514" y="262" fill="#7be5c0">EX</text>
+    <rect x="546" y="244" width="48" height="28" rx="6" fill="#2e2718" stroke="#a67c30"/><text x="570" y="262" fill="#f0c87d">MEM</text>
+  </g>
+
+  <!-- Bottom summary metrics -->
+  <g>
+    <rect x="30" y="334" width="188" height="52" rx="10" fill="#132622" stroke="#2c7a65"/>
+    <text x="46" y="357" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#7be5c0">EX → EX Forward</text>
+    <text x="46" y="375" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#9ac9ba">avoids ALU hazard stall</text>
+
+    <rect x="236" y="334" width="188" height="52" rx="10" fill="#291c1a" stroke="#a65247"/>
+    <text x="252" y="357" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#f5a59a">Hazard / Flush</text>
+    <text x="252" y="375" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#d9aba5">inserted bubbles visible</text>
+
+    <rect x="442" y="334" width="188" height="52" rx="10" fill="#162128" stroke="#314c5e"/>
+    <text x="458" y="357" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#a8d4f5">13 inst → 22 cyc</text>
+    <text x="458" y="375" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#9ab5c9">44 automated unit tests</text>
+  </g>
+</svg>

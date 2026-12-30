@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="ra-title ra-desc">
+  <title id="ra-title">Retirement Audit — Temporal Ledger Reconciliation</title>
+  <desc id="ra-desc">Reconciliation diagram comparing monthly payroll deductions compounded at annual GP Fund rates against annual statements, showing how consecutive full fiscal years report exact variances while missing or partial years explicitly return null instead of fabricating spurious deltas.</desc>
+  <defs>
+    <marker id="ra-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#455463" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="660" height="412" rx="14" fill="#faf8f2"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0d7259" letter-spacing="0.8">TEMPORAL LEDGER RECONCILIATION · OFFLINE PYODIDE ENGINE</text>
+  <text x="32" y="72" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#182934">Separating true gaps from non-comparable years</text>
+
+  <!-- Top row: Inputs -> Reconciler -->
+  <g>
+    <rect x="32" y="96" width="184" height="68" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.5"/>
+    <rect x="46" y="112" width="26" height="26" rx="6" fill="#edf4f1"/>
+    <path d="M53 121 h12 M53 126 h9 M53 131 h12" stroke="#0d7259" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="82" y="124" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#182934">Monthly Payslips</text>
+    <text x="82" y="144" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#5d6b76">Grade · Deductions · OCR</text>
+
+    <rect x="242" y="96" width="176" height="68" rx="10" fill="#e6f4ee" stroke="#0d7259" stroke-width="1.7"/>
+    <text x="330" y="124" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#095645" text-anchor="middle">Monthly Compounder</text>
+    <text x="330" y="144" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#2c6658" text-anchor="middle">closing × (1 + r·m/12)</text>
+
+    <rect x="444" y="96" width="184" height="68" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.5"/>
+    <rect x="458" y="112" width="26" height="26" rx="6" fill="#eef1f8"/>
+    <rect x="464" y="118" width="14" height="14" rx="2" fill="none" stroke="#3c5488" stroke-width="1.6"/>
+    <path d="M467 125 h8" stroke="#3c5488" stroke-width="1.6"/>
+    <text x="494" y="124" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#182934">GP Statements</text>
+    <text x="494" y="144" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#5d6b76">Annual reported balances</text>
+
+    <path d="M216 130 H239 M444 130 H421" fill="none" stroke="#455463" stroke-width="2" marker-end="url(#ra-arr)"/>
+  </g>
+
+  <!-- Bottom comparison table: Consecutive Full Year vs Missing / Partial Year -->
+  <rect x="32" y="192" width="596" height="186" rx="12" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.5"/>
+  <text x="50" y="220" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#5d6b76">FISCAL-YEAR COMPARABILITY GUARD</text>
+  <line x1="32" y1="232" x2="628" y2="232" stroke="#ebe6da" stroke-width="1"/>
+
+  <!-- Row 1: Adjacent Full Years -->
+  <rect x="48" y="248" width="564" height="48" rx="8" fill="#ebf7f2" stroke="#b9e2d1"/>
+  <circle cx="72" cy="272" r="10" fill="#0d7259"/>
+  <path d="M67 272 l3.5 3.5 6.5-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94" y="269" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#095645">Consecutive Full Fiscal Years (FY22 → FY23)</text>
+  <text x="94" y="286" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#2c6658">Genuine zero variance displayed · Backdated credit previewed</text>
+  <rect x="504" y="259" width="94" height="26" rx="6" fill="#0d7259"/>
+  <text x="551" y="276" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Δ = Rs 0</text>
+
+  <!-- Row 2: Missing / Partial Year -->
+  <rect x="48" y="310" width="564" height="52" rx="8" fill="#fdf4e3" stroke="#e9cca0"/>
+  <circle cx="72" cy="336" r="10" fill="none" stroke="#b06d1a" stroke-width="1.8"/>
+  <path d="M67 336 h10" stroke="#b06d1a" stroke-width="2" stroke-linecap="round"/>
+  <text x="94" y="332" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#73450b">Missing Prior Statement or Partial Final Year</text>
+  <text x="94" y="350" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" fill="#8b5a19">Withholds new-gap field instead of fabricating spurious +1,210 / −550</text>
+  <rect x="478" y="323" width="120" height="26" rx="6" fill="#f5dfb9" stroke="#c88d3a"/>
+  <text x="538" y="340" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#73450b" text-anchor="middle">new_gap: null</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="cl-title cl-desc">
+  <title id="cl-title">Crash Lab — Historical Drawdowns and Signal False-Alarm Evaluation</title>
+  <desc id="cl-desc">Financial chart concept showing a historical market drawdown curve from peak to trough and recovery across 17 episodes, comparing crisis warnings against quiet-month misfires with strict feature lag and censored incomplete horizons.</desc>
+
+  <rect width="660" height="412" rx="14" fill="#0f1420"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#dfc07b" letter-spacing="0.8">CRASH LAB · 17 HISTORICAL DECLINES · US &amp; PAKISTAN SNAPSHOTS</text>
+  <text x="32" y="70" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="650" fill="#eef3fa">Testing warning signals in quiet months, not just crashes</text>
+
+  <!-- Main chart frame -->
+  <rect x="32" y="92" width="596" height="202" rx="12" fill="#151c2c" stroke="#25324a" stroke-width="1.5"/>
+
+  <!-- Quiet-month false-alarm shaded band -->
+  <rect x="96" y="94" width="64" height="198" fill="#dfc07b" opacity="0.11"/>
+  <line x1="128" y1="94" x2="128" y2="292" stroke="#dfc07b" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <rect x="60" y="106" width="136" height="32" rx="6" fill="#292316" stroke="#b99345"/>
+  <text x="128" y="120" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#f7dea4" text-anchor="middle">Quiet-month misfire</text>
+  <text x="128" y="133" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#d9b974" text-anchor="middle">signal fired · no crash</text>
+
+  <!-- Peak-to-trough shaded drawdown region -->
+  <path d="M294 148 L374 252 L486 168 L486 148 Z" fill="#e26d6d" opacity="0.14"/>
+  <line x1="294" y1="148" x2="540" y2="148" stroke="#536580" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Price / Index Curve -->
+  <path d="M56 184 C96 172, 134 164, 178 158 C222 152, 260 144, 294 148 C326 152, 350 238, 374 252 C406 266, 444 198, 486 168 C516 148, 548 144, 598 136" fill="none" stroke="#8ab8e6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- True warning before peak -->
+  <circle cx="272" cy="147" r="6" fill="#5fd4aa" stroke="#0f1420" stroke-width="2"/>
+  <rect x="210" y="196" width="118" height="32" rx="6" fill="#132c26" stroke="#2d8c70"/>
+  <text x="269" y="210" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#cff7e8" text-anchor="middle">Lag t − k signal</text>
+  <text x="269" y="223" font-family="ui-monospace, Consolas, monospace" font-size="9.5" fill="#7ce0bf" text-anchor="middle">before drawdown</text>
+  <line x1="272" y1="154" x2="272" y2="196" stroke="#5fd4aa" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <!-- Trough marker -->
+  <circle cx="374" cy="252" r="6" fill="#e26d6d" stroke="#0f1420" stroke-width="2"/>
+  <text x="374" y="275" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600" fill="#f09a9a" text-anchor="middle">Trough</text>
+
+  <!-- Censored horizon on far right -->
+  <rect x="540" y="94" width="86" height="198" rx="8" fill="#1f283b" opacity="0.7"/>
+  <line x1="540" y1="94" x2="540" y2="292" stroke="#6f83a3" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="583" y="186" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#9fb3cf" text-anchor="middle">Censored</text>
+  <text x="583" y="200" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#7d92b0" text-anchor="middle">t+1 … t+H</text>
+
+  <!-- Bottom 3 conceptual badges -->
+  <g>
+    <rect x="32" y="314" width="188" height="68" rx="10" fill="#161f30" stroke="#283752"/>
+    <text x="48" y="340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#eef3fa">Dated Snapshots</text>
+    <text x="48" y="361" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#8ca3c2">explicit coverage limits</text>
+
+    <rect x="236" y="314" width="188" height="68" rx="10" fill="#161f30" stroke="#283752"/>
+    <text x="252" y="340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#dfc07b">Base-Rate Check</text>
+    <text x="252" y="361" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#8ca3c2">quiet vs. stress months</text>
+
+    <rect x="440" y="314" width="188" height="68" rx="10" fill="#161f30" stroke="#283752"/>
+    <text x="456" y="340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#7ce0bf">Available Pairs</text>
+    <text x="456" y="361" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#8ca3c2">missing ≠ negative</text>
+  </g>
+</svg>

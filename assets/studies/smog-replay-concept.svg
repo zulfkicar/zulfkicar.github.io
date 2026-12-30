@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="sm-title sm-desc">
+  <title id="sm-title">Smog Replay — PM2.5 Onset vs. Continuation Forecasting</title>
+  <desc id="sm-desc">Atmospheric forecasting chart showing PM2.5 crossing the 75 micrograms per cubic meter threshold, highlighting that across 2,096 archived forecasts in four Pakistani cities the model caught 94 percent of continuing smog days but only 42 percent of new onsets.</desc>
+
+  <rect width="660" height="412" rx="14" fill="#101520"/>
+
+  <!-- Top Eyebrow & Title -->
+  <text x="32" y="42" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#7ce0bf" letter-spacing="0.8">PM2.5 WARNINGS · 2,096 FORECASTS · 4 PAKISTANI CITIES</text>
+  <text x="32" y="70" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="650" fill="#eff4fa">Spotting a new smog onset is far harder than continuation</text>
+
+  <!-- Stylized Time-Series Plot Card -->
+  <rect x="32" y="90" width="596" height="164" rx="12" fill="#161e2e" stroke="#26344a" stroke-width="1.5"/>
+  <!-- Threshold band (> 75 ug/m3) -->
+  <rect x="33" y="91" width="594" height="72" rx="11" fill="#d97736" opacity="0.10"/>
+  <line x1="56" y1="163" x2="606" y2="163" stroke="#e59a54" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="606" y="154" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#f0b06d" text-anchor="end">75 µg/m³ threshold (09:00–09:00 PKT)</text>
+
+  <!-- PM2.5 Curve -->
+  <path d="M64 222 C110 218, 145 206, 188 212 C230 218, 258 186, 286 154 C318 118, 365 112, 412 120 C460 128, 505 110, 550 116 L598 124" fill="none" stroke="#7ce0bf" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- New Onset crossing marker -->
+  <circle cx="278" cy="163" r="7" fill="#f0a24b" stroke="#101520" stroke-width="2.5"/>
+  <rect x="196" y="106" width="132" height="36" rx="7" fill="#2c2216" stroke="#c98532"/>
+  <text x="262" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#fbd7a4" text-anchor="middle">New onset crossing</text>
+  <text x="262" y="136" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#e5aa5d" text-anchor="middle">only 42% caught</text>
+  <line x1="278" y1="142" x2="278" y2="155" stroke="#f0a24b" stroke-width="1.5"/>
+
+  <!-- Continuing smog marker -->
+  <circle cx="468" cy="122" r="7" fill="#5fd4aa" stroke="#101520" stroke-width="2.5"/>
+  <rect x="394" y="176" width="152" height="36" rx="7" fill="#132e27" stroke="#2d8e71"/>
+  <text x="470" y="192" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#cff7e8" text-anchor="middle">Continuing high smog</text>
+  <text x="470" y="206" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#7ce0bf" text-anchor="middle">94% caught</text>
+  <line x1="468" y1="130" x2="468" y2="176" stroke="#5fd4aa" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Bottom comparison stat cards -->
+  <g>
+    <rect x="32" y="274" width="286" height="106" rx="12" fill="#132a24" stroke="#2b846a" stroke-width="1.6"/>
+    <text x="52" y="302" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#7ce0bf">ALREADY &gt; 75 µg/m³ · CONTINUATION</text>
+    <text x="52" y="344" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#e8fbf4">94%</text>
+    <text x="136" y="342" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" fill="#a2d9c5">606 of 643 events caught</text>
+    <rect x="52" y="358" width="246" height="7" rx="3.5" fill="#1d3f36"/>
+    <rect x="52" y="358" width="231" height="7" rx="3.5" fill="#5fd4aa"/>
+
+    <rect x="342" y="274" width="286" height="106" rx="12" fill="#261e14" stroke="#b6782a" stroke-width="1.6"/>
+    <text x="362" y="302" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#f0b06d">CLEAR → POLLUTED · NEW ONSET</text>
+    <text x="362" y="344" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#fdf1df">42%</text>
+    <text x="446" y="342" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" fill="#e0bd8c">47 of 112 events caught</text>
+    <rect x="362" y="358" width="246" height="7" rx="3.5" fill="#3a2d1d"/>
+    <rect x="362" y="358" width="103" height="7" rx="3.5" fill="#f0a24b"/>
+  </g>
+</svg>
