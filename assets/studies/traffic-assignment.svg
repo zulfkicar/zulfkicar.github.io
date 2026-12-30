@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 332" width="964" height="332" role="img" aria-labelledby="title desc">
+<title id="title">Two predicted positions and two detections</title>
+<desc id="desc">A match may be at most five feet away. Matching 4 to 3 uses up the only possible detection for 0. Matching 0 to 3 and 4 to 7 instead keeps both tracks.</desc>
+<rect x="0" y="0" width="964" height="332" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<text x="22" y="34" text-anchor="start" font-size="23" font-family="Arial, Liberation Sans, sans-serif" fill="#9b491e" font-weight="bold">Nearest first</text>
+<text x="451" y="34" text-anchor="end" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#9b491e" font-weight="bold">1 match</text>
+<path d="M130 78 L130 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M173 78 L173 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M216 78 L216 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M259 78 L259 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M302 78 L302 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M345 78 L345 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M388 78 L388 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M431 78 L431 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M114 93 L447 93" fill="none" stroke="#a0acb9" stroke-width="1" stroke-linejoin="round"/>
+<text x="19" y="99" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#435468">Predicted</text>
+<path d="M114 222 L447 222" fill="none" stroke="#a0acb9" stroke-width="1" stroke-linejoin="round"/>
+<text x="19" y="228" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#435468">Observed</text>
+<path d="M302 93 L259 222" fill="none" stroke="#9b491e" stroke-width="4" stroke-linejoin="round"/>
+<text x="296.5" y="163" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#9b491e" font-weight="bold">1 ft</text>
+<circle cx="130" cy="93" r="16" fill="#fff" stroke="#9b491e" stroke-width="2"/>
+<text x="130" y="99" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#9b491e" font-weight="bold">0</text>
+<circle cx="302" cy="93" r="16" fill="#9b491e" stroke="#9b491e" stroke-width="2"/>
+<text x="302" y="99" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#fff" font-weight="bold">4</text>
+<circle cx="259" cy="222" r="16" fill="#9b491e" stroke="#9b491e" stroke-width="2"/>
+<text x="259" y="228" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#fff" font-weight="bold">3</text>
+<circle cx="431" cy="222" r="16" fill="#fff" stroke="#9b491e" stroke-width="2"/>
+<text x="431" y="228" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#9b491e" font-weight="bold">7</text>
+<text x="240" y="281" text-anchor="middle" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#9b491e" font-weight="bold">0 and 7 are left unmatched.</text>
+<text x="506" y="34" text-anchor="start" font-size="23" font-family="Arial, Liberation Sans, sans-serif" fill="#0e5e87" font-weight="bold">Joint assignment</text>
+<text x="935" y="34" text-anchor="end" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#0e5e87" font-weight="bold">2 matches</text>
+<path d="M614 78 L614 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M657 78 L657 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M700 78 L700 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M743 78 L743 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M786 78 L786 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M829 78 L829 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M872 78 L872 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M915 78 L915 236" fill="none" stroke="#d3dae2" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<path d="M598 93 L931 93" fill="none" stroke="#a0acb9" stroke-width="1" stroke-linejoin="round"/>
+<text x="503" y="99" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#435468">Predicted</text>
+<path d="M598 222 L931 222" fill="none" stroke="#a0acb9" stroke-width="1" stroke-linejoin="round"/>
+<text x="503" y="228" text-anchor="start" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#435468">Observed</text>
+<path d="M614 93 L743 222" fill="none" stroke="#0e5e87" stroke-width="4" stroke-linejoin="round"/>
+<text x="694.5" y="163" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#0e5e87" font-weight="bold">3 ft</text>
+<path d="M786 93 L915 222" fill="none" stroke="#0e5e87" stroke-width="4" stroke-linejoin="round"/>
+<text x="866.5" y="163" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#0e5e87" font-weight="bold">3 ft</text>
+<circle cx="614" cy="93" r="16" fill="#0e5e87" stroke="#0e5e87" stroke-width="2"/>
+<text x="614" y="99" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#fff" font-weight="bold">0</text>
+<circle cx="786" cy="93" r="16" fill="#0e5e87" stroke="#0e5e87" stroke-width="2"/>
+<text x="786" y="99" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#fff" font-weight="bold">4</text>
+<circle cx="743" cy="222" r="16" fill="#0e5e87" stroke="#0e5e87" stroke-width="2"/>
+<text x="743" y="228" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#fff" font-weight="bold">3</text>
+<circle cx="915" cy="222" r="16" fill="#0e5e87" stroke="#0e5e87" stroke-width="2"/>
+<text x="915" y="228" text-anchor="middle" font-size="18" font-family="Consolas, Liberation Mono, monospace" fill="#fff" font-weight="bold">7</text>
+<text x="724" y="281" text-anchor="middle" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#0e5e87" font-weight="bold">Both links are within the 5 ft limit.</text>
+<path d="M480 16 L480 292" fill="none" stroke="#bac4d3" stroke-width="1" stroke-linejoin="round"/>
+<text x="480" y="317" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#435468">Example positions in feet. A line joins one prediction to one observation.</text>
+</svg>

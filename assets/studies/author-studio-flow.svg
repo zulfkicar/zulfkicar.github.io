@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="as-title as-desc">
+  <title id="as-title">ICPC Author Studio LangGraph architecture</title>
+  <desc id="as-desc">Author Studio pairs a LangGraph stage owner and persistent run ledger with adversarial verification—independent oracles, counterexample reduction, and mutation matrices—requiring exact-snapshot human approval before exporting a DOMjudge ZIP.</desc>
+  <defs>
+    <marker id="as-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="660" height="412" rx="16" fill="#fcfaf2"/>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 164 88 V 137" marker-end="url(#as-arrow)"/>
+    <path d="M 294 170 H 363" marker-end="url(#as-arrow)"/>
+    <path d="M 494 202 V 257" marker-end="url(#as-arrow)"/>
+    <path d="M 366 290 H 297" marker-end="url(#as-arrow)"/>
+    <path d="M 494 138 V 89" marker-end="url(#as-arrow)"/>
+  </g>
+
+  <!-- Nodes -->
+  <g stroke-width="2">
+    <rect x="36" y="38" width="258" height="50" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
+    <rect x="366" y="38" width="258" height="50" rx="10" fill="#fbf1df" stroke="#a66e22"/>
+
+    <rect x="36" y="140" width="258" height="62" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+    <rect x="366" y="140" width="258" height="62" rx="10" fill="#ffffff" stroke="#2d3c47"/>
+
+    <rect x="366" y="260" width="258" height="62" rx="10" fill="#ffffff" stroke="#2d3c47"/>
+    <rect x="36" y="260" width="258" height="62" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
+    <text x="165" y="68" font-size="15.5" font-weight="600">Problem Statement &amp; Generators</text>
+    <text x="495" y="68" font-size="15" font-weight="600" fill="#734810">Stale-Evidence Invalidation</text>
+
+    <text x="165" y="166" font-size="15.5" font-weight="600" fill="#095645">LangGraph Stage Owner</text>
+    <text x="165" y="187" font-size="12.5" fill="#2d6356">Collaborate · Investigate · Edit · Review</text>
+
+    <text x="495" y="166" font-size="15.5" font-weight="600">Run Ledger &amp; Checkpoints</text>
+    <text x="495" y="187" font-size="12.5" fill="#4f606c">Inbox, receipts &amp; revision hashes</text>
+
+    <text x="495" y="286" font-size="15.5" font-weight="600">Adversarial Verification</text>
+    <text x="495" y="307" font-size="12.5" fill="#4f606c">Independent oracle · Mutation matrix</text>
+
+    <text x="165" y="286" font-size="15.5" font-weight="600" fill="#095645">Human Approval → DOMjudge ZIP</text>
+    <text x="165" y="307" font-size="12.5" fill="#2d6356">Exact-snapshot verified export</text>
+
+    <g font-size="12.5" font-weight="500" fill="#4f606c">
+      <text x="330" y="160">state</text>
+      <text x="536" y="118">goal edit</text>
+      <text x="532" y="234">test cases</text>
+      <text x="330" y="280">verified</text>
+    </g>
+
+    <text x="330" y="372" font-size="13" fill="#4f606c">ICPC problem-authoring workspace · Local verifier &amp; agentic investigation stages</text>
+  </g>
+</svg>

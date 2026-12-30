@@ -7,16 +7,6 @@
       "theme": "workbench"
     },
     {
-      "route": "apps/unzap/",
-      "id": "unzap",
-      "theme": "unzap"
-    },
-    {
-      "route": "apps/threadbridge/",
-      "id": "threadbridge",
-      "theme": "threadbridge"
-    },
-    {
       "route": "apps/workledger/",
       "id": "workledger",
       "theme": "workledger"
@@ -75,10 +65,6 @@
       "route": "crash-lab/",
       "id": "crash",
       "theme": "crash"
-    },
-    {
-      "route": "case-studies/workforce-platform/",
-      "theme": "workforce"
     },
     {
       "route": "case-studies/ticket-sync/",

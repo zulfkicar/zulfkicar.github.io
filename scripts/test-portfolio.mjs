@@ -5,20 +5,21 @@ import {architectureMap,sourceEdges} from './architecture-maps.mjs?v=20261101-r9
 import {componentNotes} from '../case-studies/component-notes.mjs?v=20261101-r9';
 import {sections} from '../selected-projects.mjs';
 
-// Each navigation target must point to one tab with two featured studies.
+// Each navigation target must point to one tab where every study carries a visual abstract.
 assert.equal(new Set(sections.map(s=>s.id)).size, sections.length);
 const forecast = sections.find(s => s.id === 'forecast');
+const coursework = sections.find(s => s.id === 'coursework');
 const freeze = forecast.items.find(p => p.repo === 'https://github.com/zulfkicar/after-the-freeze');
 assert.equal(freeze?.open, freeze.repo + '/blob/main/AfterTheFreeze.ipynb');
 assert.equal(freeze.more, freeze.repo + '#a-commentator-has-ten-screens');
 const energy = forecast.items.find(p => p.repo === 'https://github.com/zulfkicar/household-electricity');
 assert.equal(energy?.open, energy.repo + '/blob/main/expansion/catalogue.ipynb');
 assert.equal(energy.more, energy.repo + '/blob/main/expansion/FORECAST.md');
-assert(forecast.items.some(p => p.repo.endsWith('/stock-index-forecasting') && p.open));
+assert(coursework.items.some(p => p.repo.endsWith('/stock-index-forecasting') && p.open));
 const repos = new Set();
 for (const {id, items} of sections) {
   assert.match(id, /^[a-z][a-z0-9-]*$/);
-  assert.equal(items.filter(item=>item.image).length, 2, id);
+  assert.equal(items.filter(item=>item.image).length, items.length, id);
   for (const item of items) {
     assert(item.title && item.type && item.summary);
     assert(!repos.has(item.repo), item.repo);
@@ -28,11 +29,9 @@ for (const {id, items} of sections) {
       assert.equal(Boolean(url), Boolean(label), item.title);
       if (url) assert.match(url, /^(?:https:\/\/|\/(?!\/))/);
     }
-    if (item.image) {
-      assert(item.alt?.trim(), item.image);
-      const asset = new URL('../assets/studies/' + item.image, import.meta.url);
-      assert((await readFile(asset)).length > 0);
-    }
+    assert(item.alt?.trim(), item.image);
+    const asset = new URL('../assets/studies/' + item.image, import.meta.url);
+    assert((await readFile(asset)).length > 0);
   }
 }
 // Design identifiers must not turn the static examples into server clients.

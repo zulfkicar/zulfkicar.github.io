@@ -1,29 +1,6 @@
 // Explanations are curated against the case-study evidence, not generated at runtime.
 const p=(title,kind,does,why,caveat)=>({title,kind,does,why,caveat});
 export const componentNotes={
- 'workforce-architecture':{
-  U:p('People using the platform','entry','Team members act on tasks while management reads activity and reporting.','One operational interface connects individual work to management visibility.'),
-  UI:p('Workforce application','interface','React screens expose tasks, timers, team activity, and KPI views.','A central interface joins records that otherwise live across separate tools.'),
-  API:p('Application API','compute','Express and tRPC route reads and task mutations to backend services.','Business logic and provider access stay behind the application boundary.'),
-  AUTH:p('Permissions and data scope','decision','Resolves the caller, checks capabilities, and limits the accessible data.','A valid session should not grant access to every organizational record.'),
-  READ:p('Reporting and reads','compute','Serves operational and management views through reporting services.','Reporting queries and task writes have different responsibilities.','Reporting uses a mix of data sources, including SQL mirrors.'),
-  DB:p('SQL mirrors and read models','store','Stores synchronized records and derived structures in MySQL / TiDB.','SQL supports joins and management reporting across operational sources.','Mirror freshness depends on write refresh and scheduled synchronization.'),
-  ACT:p('Task and timer actions','compute','Processes start, pause, resume, and completion through a shared action path.','A stateful timer needs consistent transition rules across requests.'),
-  LOCK:p('Row lock and action queue','decision','Serializes actions for a user through shared database state.','Session locks can be acquired and released on different pooled connections. Row-based lock state avoids that mismatch.'),
-  WRITE:p('Baseline Airtable writer','integration','Writes the operational task/time changes to Airtable.','Existing Airtable workflows remain part of the baseline write contract.','Database-first and outbox writer modes exist behind rollout gates. This diagram shows the baseline.'),
-  AT:p('Airtable operational records','store','Holds records also edited by existing operational workflows.','The application must coexist with another active writer.'),
-  ECHO:p('Inline mirror refresh','compute','Uses the provider’s updated response records to refresh the SQL mirror.','Avoids another read just to fetch the record returned by the write.','A provider acknowledgment and a complete downstream mirror are separate boundaries.'),
-  SYNC:p('Scheduled table synchronization','integration','Imports external Airtable changes through per-table jobs.','Inline refresh cannot see edits made outside the app. Separate jobs also isolate slow tables.'),
-  KPI:p('KPI ingestion and calculations','compute','Maps reporting sources and calculates KPI data.','Management measures need stable definitions while storage paths change.'),
-  HS:p('Hubstaff integration','integration','Connects an external time/activity source to the backend.','Workforce context can include activity recorded outside the application.')
- },
- 'workforce-action':{
-  User:p('Team member','entry','Requests a task or timer transition.','The user receives the action result through the same application.'),
-  API:p('Application API','compute','Authorizes the request, acquires the lock, writes, refreshes, and returns.','Orchestration establishes an explicit order for a multi-system mutation.'),
-  Lock:p('SQL lock / queue','decision','Coordinates concurrent actions before they reach the writer.','Row-based state works across pooled connections rather than relying on a single database session.'),
-  AT:p('Airtable','integration','Accepts the baseline mutation and returns updated records.','Retains compatibility with the existing operational record system.'),
-  DB:p('SQL mirror','store','Receives the affected provider response records.','Management reads can follow the write without waiting solely for the next scheduled import.','The sequence does not promise a distributed transaction across providers.')
- },
  'ticket-architecture':{
   S:p('Slack conversation','entry','Carries support messages and linked thread responses.','People can keep working in their existing conversation.'),
   H:p('Synchronization handlers','compute','Route events, map fields, resolve context, and call destinations.','Bidirectional integration needs conditional behavior and identity mapping as well as API calls.','The map shows the main integration handoffs rather than a replay of a live ticket.'),

@@ -17,4 +17,4 @@ export function installCommandPalette({button,select}) {
   button.addEventListener('click',open);
   document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if(dialog.open)dialog.close();else open();}});
 }
-export function groupedOptions(selected='workforce') {return topics.map(topic=>`<optgroup label="${escape(topic.name)}">${projects.filter(p=>p.category===topic.id).map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${escape(p.title)}</option>`).join('')}</optgroup>`).join('');}
+export function groupedOptions(selected='chess') {return topics.map(topic=>`<optgroup label="${escape(topic.name)}">${projects.filter(p=>p.category===topic.id).map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${escape(p.title)}</option>`).join('')}</optgroup>`).join('');}

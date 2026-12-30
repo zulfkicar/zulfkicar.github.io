@@ -1,87 +1,6 @@
 import {exportStudies} from './export-studies.mjs?v=20261101-r9';
 export const studies = [
   {
-    "id": "workforce-platform",
-    "number": "02",
-    "category": "BUSINESS SOFTWARE / WORKFORCE OPERATIONS",
-    "title": "One place to understand the team’s work.",
-    "name": "Central workforce platform",
-    "summary": "Tasks, time tracking, team activity, and KPIs become one management tool, while Airtable and the application continue to exchange updates.",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Express / tRPC",
-      "Drizzle",
-      "MySQL / TiDB",
-      "Airtable"
-    ],
-    "problem": [
-      "Management needed a joined-up view of what the team was working on, what was taking time, and where bottlenecks were forming. Task records, time logs, and reporting sources needed to be usable together.",
-      "Airtable also remained an active operational system. Building a better front end could not mean losing updates, leaving task state stale, or assuming the application was the only writer."
-    ],
-    "ownership": "I built and maintain the central workforce application and its bidirectional Airtable integration. My work spans task execution, time tracking, operational visibility, management reporting, permissions, and the synchronization paths that support them.",
-    "diagrams": [
-      {
-        "file": "workforce-architecture",
-        "title": "Separate the read path from the write path",
-        "caption": "Baseline architecture: serialized application actions write through the Airtable client, then refresh the SQL mirror. Scheduled jobs bring external Airtable edits back into the application."
-      },
-      {
-        "file": "workforce-action",
-        "title": "Follow a task action through the system",
-        "caption": "The direct-write path uses the provider’s response to refresh the mirror. Database-authoritative and outbox paths are gated migration modes, discussed below."
-      }
-    ],
-    "steps": [
-      [
-        "Resolve the person and permissions",
-        "The backend resolves the caller and applies capability and data-scope rules before serving operational data or accepting a mutation."
-      ],
-      [
-        "Serialize task and timer actions",
-        "Start, pause, resume, and completion actions go through a shared action path. Row-based locks coordinate the user’s actions across pooled database connections."
-      ],
-      [
-        "Update the operational records",
-        "The baseline writer sends task and time-log changes to Airtable. Returned records feed the SQL mirror without another provider read solely to refresh the same record."
-      ],
-      [
-        "Bring external changes back",
-        "Scheduled synchronization pulls Airtable changes into the SQL mirrors. Per-table jobs separate failure budgets so one slow table does not hold up every other table."
-      ],
-      [
-        "Turn the records into management views",
-        "SQL mirrors and read models support task, time, organization, and KPI views. Management can inspect activity, time spent, and bottlenecks through the central application."
-      ]
-    ],
-    "decisions": [
-      [
-        "A database pool changes how locks work",
-        "Session-scoped database locks can remain held when acquisition and release land on different pooled connections. The implemented lock state lives in shared database rows instead."
-      ],
-      [
-        "Two directions require two contracts",
-        "Application mutations and externally edited Airtable records have different entry points. The mirror refresh after a write complements scheduled reconciliation rather than replacing it."
-      ],
-      [
-        "Migrate storage in controlled stages",
-        "Direct, shadow, outbox, and database-first writer modes allow each table family to move independently. The architecture shows the baseline path, while the alternatives support a gradual cutover."
-      ],
-      [
-        "Keep reporting meaning stable",
-        "KPI source mappings and reporting logic are a separate subsystem. Access, task state, and reporting calculations should not silently change together during a storage migration."
-      ]
-    ],
-    "outcomes": [
-      "Gave management one tool for team activity, time allocation, KPIs, and bottleneck visibility.",
-      "Kept the application connected to the existing Airtable workflows in both directions.",
-      "Added engineering controls around ordering, mirror freshness, permissions, and gradual migration."
-    ],
-    "scope": "The map shows the Airtable-first write path. SQL supports reporting and mirrored records, while database-first writes are introduced gradually. Reporting still uses a mix of data sources. Productivity and latency changes have not been benchmarked.",
-    "basis": "Reviewed application README, task-action state machine, SQL locking implementation, mirror synchronization, writer interface, and architecture decisions.",
-    "group": "Business software"
-  },
-  {
     "id": "ticket-sync",
     "number": "03",
     "category": "AUTOMATION / BIDIRECTIONAL SYNC",
@@ -152,10 +71,6 @@ export const studies = [
     ],
     "scope": "The diagrams simplify the integration to show the main handoffs. The wider migration’s savings are reported separately from this service. Not every workflow has moved to Workers, and the system does not promise exactly-once delivery.",
     "basis": "Reviewed private Zap export structures and integration documentation. Diagrams contain only abstract system roles and representative exchanges.",
-    "related": {
-      "href": "../../apps/threadbridge/",
-      "label": "Explore Threadbridge: a runnable Slack/Jira bridge"
-    },
     "group": "Automation & integrations"
   },
   {

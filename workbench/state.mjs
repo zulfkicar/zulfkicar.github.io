@@ -1,5 +1,5 @@
 import {byId} from './content.mjs';
-export function initialState(id='workforce'){const selected=Object.hasOwn(byId,id)?id:'workforce';return {selected,open:[selected]};}
+export function initialState(id='chess'){const selected=Object.hasOwn(byId,id)?id:'chess';return {selected,open:[selected]};}
 export function reduce(state,action){
  if(action.type==='select'&&Object.hasOwn(byId,action.id))return {...state,selected:action.id,open:state.open.includes(action.id)?state.open:[...state.open,action.id]};
  if(action.type==='close'){

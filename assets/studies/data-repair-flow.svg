@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="500" viewBox="0 0 660 500" role="img" aria-labelledby="dr-title dr-desc">
+  <title id="dr-title">Bounded Historical Data Repair pipeline</title>
+  <desc id="dr-desc">A gap census feeds a per-day plan gate that halts any day exceeding expected deletion bounds. Approved days take pre-image JSON snapshots and run exact-tuple deduplication before a conservative identity-resolution ladder that leaves collisions untouched, followed by parity-checked link repair and re-census verification.</desc>
+  <defs>
+    <marker id="dr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="660" height="500" rx="18" fill="#fcfaf2"/>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 224 76 V 101" marker-end="url(#dr-arrow)"/>
+    <path d="M 314 142 H 433" marker-end="url(#dr-arrow)"/>
+    <path d="M 224 180 V 215" marker-end="url(#dr-arrow)"/>
+    <path d="M 224 266 V 293" marker-end="url(#dr-arrow)"/>
+    <path d="M 314 334 H 433" marker-end="url(#dr-arrow)"/>
+    <path d="M 224 372 V 407" marker-end="url(#dr-arrow)"/>
+    <path d="M 342 436 H 433" marker-end="url(#dr-arrow)"/>
+  </g>
+
+  <!-- Nodes -->
+  <g stroke-width="2">
+    <rect x="106" y="30" width="236" height="46" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
+    <polygon points="224,104 314,142 224,180 134,142" fill="#ffffff" stroke="#2d3c47" stroke-linejoin="round"/>
+    <rect x="436" y="119" width="188" height="46" rx="10" fill="#fbf1df" stroke="#a66e22"/>
+
+    <rect x="106" y="218" width="236" height="48" rx="10" fill="#ffffff" stroke="#2d3c47"/>
+    <polygon points="224,296 314,334 224,372 134,334" fill="#ffffff" stroke="#2d3c47" stroke-linejoin="round"/>
+    <rect x="436" y="311" width="188" height="46" rx="10" fill="#fbf1df" stroke="#a66e22"/>
+
+    <rect x="106" y="410" width="236" height="52" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+    <rect x="436" y="413" width="188" height="46" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
+    <text x="224" y="58" font-size="16" font-weight="600">Gap Census vs. Ground Truth</text>
+
+    <text x="224" y="138" font-size="15" font-weight="600">Within</text>
+    <text x="224" y="157" font-size="15" font-weight="600">Day Bound?</text>
+
+    <text x="530" y="147" font-size="15" font-weight="600" fill="#734810">Halt Day &amp; Report</text>
+
+    <text x="224" y="247" font-size="15.5" font-weight="600">Snapshot &amp; Exact Dedupe</text>
+
+    <text x="224" y="330" font-size="15" font-weight="600">Unique</text>
+    <text x="224" y="349" font-size="15" font-weight="600">Identity?</text>
+
+    <text x="530" y="339" font-size="15" font-weight="600" fill="#734810">Leave Untouched</text>
+
+    <text x="224" y="433" font-size="15.5" font-weight="600" fill="#095645">Link Repair &amp; Backfill</text>
+    <text x="224" y="452" font-size="12.5" fill="#2d6356">Parity check · Fill-if-empty</text>
+
+    <text x="530" y="441" font-size="15" font-weight="600" fill="#095645">Re-Census Verify</text>
+
+    <!-- Branch annotations -->
+    <g font-size="13" font-weight="500" fill="#4f606c">
+      <text x="374" y="132">&gt;10% anomaly</text>
+      <text x="246" y="202">yes</text>
+      <text x="374" y="324">collision</text>
+      <text x="246" y="394">yes</text>
+      <text x="389" y="426">audit</text>
+    </g>
+  </g>
+</svg>

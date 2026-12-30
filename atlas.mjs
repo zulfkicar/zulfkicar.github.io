@@ -15,10 +15,7 @@ export function createAtlas({ canvas, wrap, projects, selected = 'chess', onSele
   ids.forEach((id,index)=>{
     const p=projects[id], group=new THREE.Group(), colored=material(p.color), cream=material('#e0e4d7');
     group.position.set(...locations[index]); group.userData.id=id;
-    if(id==='workforce') for(let i=0;i<3;i++) add(group,new THREE.BoxGeometry(1.4,.14,.95),i===2?colored:cream,0,i*.3,0);
-    if(id==='unzap') { for(let i=0;i<3;i++) add(group,new THREE.BoxGeometry(.52,.52,.52),i===0?colored:cream,(i-1)*.6,i===1?.65:0,0); }
     if(id==='chess') {add(group,new THREE.CylinderGeometry(.55,.7,.16,32),cream);add(group,new THREE.CylinderGeometry(.25,.45,1.1,8),colored,0,.6,0);add(group,new THREE.CylinderGeometry(.48,.3,.3,8),colored,0,1.3,0);for(let n=0;n<4;n++)add(group,new THREE.BoxGeometry(.2,.3,.2),cream,Math.cos(n*Math.PI/2)*.36,1.58,Math.sin(n*Math.PI/2)*.36);}
-    if(id==='threadbridge') {const a=add(group,new THREE.TorusGeometry(.5,.13,12,40),colored,-.35,.6);a.rotation.y=.8;const b=add(group,new THREE.TorusGeometry(.5,.13,12,40),cream,.35,.6);b.rotation.y=-.2;}
     if(id==='crash') [.4,.65,1.05,.25,.5,.9].forEach((h,i)=>add(group,new THREE.BoxGeometry(.2,h,.3),i===3?cream:colored,(i-2.5)*.27,h/2,0));
     if(id==='fluids') {const m=add(group,new THREE.TorusKnotGeometry(.48,.14,64,8,2,3),colored,0,.7);m.rotation.x=.4;}
     if(id==='boids') for(let i=0;i<7;i++){const m=add(group,new THREE.ConeGeometry(.14,.5,3),i%2?cream:colored,(i%3-.8)*.4,.4+Math.floor(i/3)*.2,(Math.floor(i/3)-1)*.4);m.rotation.z=-.7;}

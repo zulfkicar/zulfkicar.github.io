@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="500" viewBox="0 0 660 500" role="img" aria-labelledby="unzap-title unzap-desc">
+  <title id="unzap-title">Unzap workflow-to-code architecture</title>
+  <desc id="unzap-desc">A Zapier JSON export passes through static contract checks, blocking unsupported steps for review. Valid graphs go through a fine-tuned 7B translator and compiler in a loop until deterministic fixtures pass, emitting standalone JavaScript with a SQLite WAL runtime that holds uncertain writes on timeout for receipt verification.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="660" height="500" rx="18" fill="#fcfaf2"/>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 228 80 V 107" marker-end="url(#arrow)"/>
+    <path d="M 316 148 H 433" marker-end="url(#arrow)"/>
+    <path d="M 228 186 V 223" marker-end="url(#arrow)"/>
+    <path d="M 228 274 V 303" marker-end="url(#arrow)"/>
+    <path d="M 140 344 H 58 V 250 H 111" marker-end="url(#arrow)"/>
+    <path d="M 228 382 V 417" marker-end="url(#arrow)"/>
+    <path d="M 342 444 H 433" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Nodes -->
+  <g stroke-width="2">
+    <rect x="114" y="34" width="228" height="46" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
+    <polygon points="228,110 316,148 228,186 140,148" fill="#ffffff" stroke="#2d3c47" stroke-linejoin="round"/>
+    <rect x="436" y="125" width="188" height="46" rx="10" fill="#fbf1df" stroke="#a66e22"/>
+    <rect x="114" y="226" width="228" height="48" rx="10" fill="#ffffff" stroke="#2d3c47"/>
+    <polygon points="228,306 316,344 228,382 140,344" fill="#ffffff" stroke="#2d3c47" stroke-linejoin="round"/>
+    <rect x="114" y="420" width="228" height="48" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+    <rect x="436" y="421" width="188" height="46" rx="10" fill="#fbf1df" stroke="#a66e22"/>
+  </g>
+
+  <!-- Node labels -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
+    <text x="228" y="62" font-size="16" font-weight="600">Zapier JSON Export</text>
+
+    <text x="228" y="144" font-size="15" font-weight="600">Valid</text>
+    <text x="228" y="163" font-size="15" font-weight="600">Contracts?</text>
+
+    <text x="530" y="153" font-size="15" font-weight="600" fill="#734810">Block &amp; Review</text>
+
+    <text x="228" y="255" font-size="16" font-weight="600">7B Translator + Compiler</text>
+
+    <text x="228" y="340" font-size="15" font-weight="600">Fixtures</text>
+    <text x="228" y="359" font-size="15" font-weight="600">Pass?</text>
+
+    <text x="228" y="449" font-size="16" font-weight="600" fill="#095645">JS + SQLite WAL Runtime</text>
+
+    <text x="530" y="449" font-size="15" font-weight="600" fill="#734810">Hold for Receipt</text>
+
+    <!-- Branch annotations -->
+    <g font-size="13.5" font-weight="500" fill="#4f606c">
+      <text x="374" y="138">no</text>
+      <text x="249" y="209">yes</text>
+      <text x="99" y="334">no</text>
+      <text x="249" y="405">yes</text>
+      <text x="387" y="434">timeout</text>
+    </g>
+  </g>
+</svg>

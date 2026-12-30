@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="500" viewBox="0 0 660 500" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Central Workforce Data Platform architecture</title>
+  <desc id="wf-desc">App mutations commit to MySQL/TiDB with per-field ownership and an ordered outbox that drains through compile-time field-ID schema locks to 27 operational bases while preserving human edits. Canonical patterns A through D and a position-seat org graph with empty-chair closure pass through shadow-compare cutovers before replacing legacy reads.</desc>
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="660" height="500" rx="18" fill="#fcfaf2"/>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 168 80 V 129" marker-end="url(#wf-arrow)"/>
+    <path d="M 292 163 H 365" marker-end="url(#wf-arrow)"/>
+    <path d="M 464 132 V 83" marker-end="url(#wf-arrow)"/>
+    <path d="M 520 80 V 129" marker-end="url(#wf-arrow)"/>
+    <path d="M 168 194 V 249" marker-end="url(#wf-arrow)"/>
+    <path d="M 492 194 V 249" marker-end="url(#wf-arrow)"/>
+    <path d="M 168 312 V 344 H 264 V 373" marker-end="url(#wf-arrow)"/>
+    <path d="M 492 312 V 344 H 396 V 373" marker-end="url(#wf-arrow)"/>
+  </g>
+
+  <!-- Nodes -->
+  <g stroke-width="2">
+    <rect x="44" y="34" width="248" height="46" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
+    <rect x="368" y="34" width="248" height="46" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
+
+    <rect x="44" y="132" width="248" height="62" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+    <rect x="368" y="132" width="248" height="62" rx="10" fill="#fbf1df" stroke="#a66e22"/>
+
+    <rect x="44" y="252" width="248" height="60" rx="10" fill="#ffffff" stroke="#2d3c47"/>
+    <rect x="368" y="252" width="248" height="60" rx="10" fill="#ffffff" stroke="#2d3c47"/>
+
+    <rect x="84" y="376" width="492" height="72" rx="12" fill="#e6f4ee" stroke="#0b775f"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
+    <text x="168" y="62" font-size="15.5" font-weight="600">App Write (Task / Timer)</text>
+    <text x="492" y="62" font-size="15.5" font-weight="600">27 Operational Bases</text>
+
+    <text x="168" y="158" font-size="14.2" font-weight="600" fill="#095645">MySQL / TiDB System of Record</text>
+    <text x="168" y="179" font-size="12.5" fill="#2d6356">Per-field ownership + $ref outbox</text>
+
+    <text x="492" y="158" font-size="15.5" font-weight="600" fill="#734810">Field-ID Schema Lock</text>
+    <text x="492" y="179" font-size="12.5" fill="#82561c">AST ratchet blocks raw names</text>
+
+    <text x="168" y="278" font-size="15.5" font-weight="600">Canonical Model (A–D)</text>
+    <text x="168" y="298" font-size="12.5" fill="#4f606c">Identity collapse + SQL rollups</text>
+
+    <text x="492" y="278" font-size="15.5" font-weight="600">Position-Seat Org Graph</text>
+    <text x="492" y="298" font-size="12.5" fill="#4f606c">Empty-chair closure + access scope</text>
+
+    <text x="330" y="407" font-size="16" font-weight="600" fill="#095645">Shadow-Compare Cutover  (legacy → dual → db)</text>
+    <text x="330" y="430" font-size="13" fill="#2d6356">Divergence + denominator telemetry · WIDEN / NARROW scope audit</text>
+
+    <!-- Edge labels -->
+    <g font-size="12.5" font-weight="500" fill="#4f606c">
+      <text x="122" y="110">1 local txn</text>
+      <text x="330" y="153">outbox</text>
+      <text x="436" y="110">drain</text>
+      <text x="556" y="110">inbound</text>
+      <text x="530" y="226">HR seats</text>
+    </g>
+  </g>
+</svg>

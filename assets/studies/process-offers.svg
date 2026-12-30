@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 412" width="990" height="412" role="img" aria-labelledby="title desc">
+<title id="title">One event history, two possible offer histories</title>
+<desc id="desc">On Monday two offers are sent, at 09:00 and 11:00, and one is cancelled at noon. A model without offer IDs sees the same sequence either way. At Thursday midnight, the surviving offer has been open 61 or 63 hours. Both models predict the next 14 days.</desc>
+<rect x="0" y="0" width="990" height="412" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<text x="19" y="28" text-anchor="start" font-size="21" font-family="Arial, Liberation Sans, sans-serif" fill="#182943" font-weight="bold">Example: one application on Monday</text>
+<text x="969" y="28" text-anchor="end" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#52647a">All times UTC</text>
+<text x="215" y="73" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#182943" font-weight="bold">09:00</text>
+<text x="215" y="99" text-anchor="middle" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943">Offer A sent</text>
+<path d="M215 112 L215 316" fill="none" stroke="#c9d2dc" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="402" y="73" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#182943" font-weight="bold">11:00</text>
+<text x="402" y="99" text-anchor="middle" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943">Offer B sent</text>
+<path d="M402 112 L402 316" fill="none" stroke="#c9d2dc" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="592" y="73" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#182943" font-weight="bold">12:00</text>
+<text x="592" y="99" text-anchor="middle" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943">One cancelled</text>
+<path d="M592 112 L592 316" fill="none" stroke="#c9d2dc" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="845" y="73" text-anchor="middle" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#182943" font-weight="bold">Thursday 00:00</text>
+<text x="845" y="99" text-anchor="middle" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943">Age at review</text>
+<path d="M702 49 L702 331" fill="none" stroke="#344e72" stroke-width="2" stroke-linejoin="round"/>
+<text x="19" y="163" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943" font-weight="bold">A cancelled</text>
+<circle cx="215" cy="137" r="14" fill="#2457a0" stroke="none" stroke-width="1"/>
+<text x="215" y="143" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="white" font-weight="bold">A</text>
+<path d="M229 137 L592 137" fill="none" stroke="#2457a0" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M601 128 L583 146" fill="none" stroke="#2457a0" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M583 128 L601 146" fill="none" stroke="#2457a0" stroke-width="3.4" stroke-linejoin="round"/>
+<circle cx="402" cy="175" r="14" fill="#9c3b30" stroke="none" stroke-width="1"/>
+<text x="402" y="181" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="white" font-weight="bold">B</text>
+<path d="M416 175 L688 175" fill="none" stroke="#9c3b30" stroke-width="3" stroke-linejoin="round"/>
+<path d="M697 175 L688 179.32 L688 170.68 Z" fill="#9c3b30" stroke="#9c3b30" stroke-width="1" stroke-linejoin="round"/>
+<text x="737" y="181" text-anchor="start" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#9c3b30" font-weight="bold">B open for 61 hours</text>
+<text x="19" y="272" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943" font-weight="bold">B cancelled</text>
+<circle cx="215" cy="246" r="14" fill="#2457a0" stroke="none" stroke-width="1"/>
+<text x="215" y="252" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="white" font-weight="bold">A</text>
+<path d="M229 246 L688 246" fill="none" stroke="#2457a0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M697 246 L688 250.32 L688 241.68 Z" fill="#2457a0" stroke="#2457a0" stroke-width="1" stroke-linejoin="round"/>
+<text x="737" y="252" text-anchor="start" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#2457a0" font-weight="bold">A open for 63 hours</text>
+<circle cx="402" cy="284" r="14" fill="#9c3b30" stroke="none" stroke-width="1"/>
+<text x="402" y="290" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="white" font-weight="bold">B</text>
+<path d="M416 284 L592 284" fill="none" stroke="#9c3b30" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M601 275 L583 293" fill="none" stroke="#9c3b30" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M583 275 L601 293" fill="none" stroke="#9c3b30" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M20 210 L971 210" fill="none" stroke="#cad2d9" stroke-width="1" stroke-linejoin="round"/>
+<path d="M19 332 L970 332" fill="none" stroke="#52647a" stroke-width="1" stroke-linejoin="round"/>
+<text x="19" y="363" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943" font-weight="bold">Same input for both models:</text>
+<text x="283" y="363" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943">events and times. Only the second model can link a cancellation to an offer.</text>
+<text x="19" y="392" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943" font-weight="bold">Prediction:</text>
+<text x="130" y="392" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#182943">will the application be marked incomplete in the 14 days after review?</text>
+</svg>

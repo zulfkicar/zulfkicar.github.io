@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 354" width="956" height="354" role="img" aria-labelledby="title desc">
+<title id="title">Why Apriori can skip a triple</title>
+<desc id="desc">Of 11 visits, five included a guide, five a map and four a pass. No visit included both a map and a guide. The triple fails the two-visit minimum without a further scan.</desc>
+<rect x="0" y="0" width="956" height="354" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<text x="20" y="34" text-anchor="start" font-size="21" font-family="Georgia, DejaVu Serif, serif" fill="#202c45" font-weight="bold">Counting items</text>
+<text x="20" y="62" text-anchor="start" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#202c45">One square per visit</text>
+<text x="22" y="113" text-anchor="start" font-size="18" font-family="Georgia, DejaVu Serif, serif" fill="#202c45">Guide</text>
+<rect x="107" y="98" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="129" y="98" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="151" y="98" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="173" y="98" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="195" y="98" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="217" y="98" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="239" y="98" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="261" y="98" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="283" y="98" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="305" y="98" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="327" y="98" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<text x="22" y="165" text-anchor="start" font-size="18" font-family="Georgia, DejaVu Serif, serif" fill="#202c45">Pass</text>
+<rect x="107" y="150" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="129" y="150" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="151" y="150" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="173" y="150" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="195" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="217" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="239" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="261" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="283" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="305" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="327" y="150" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<text x="22" y="217" text-anchor="start" font-size="18" font-family="Georgia, DejaVu Serif, serif" fill="#202c45">Map</text>
+<rect x="107" y="202" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="129" y="202" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="151" y="202" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="173" y="202" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="195" y="202" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="217" y="202" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="239" y="202" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<rect x="261" y="202" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="283" y="202" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="305" y="202" width="17" height="17" rx="0" fill="#253f78" stroke="#253f78" stroke-width="1"/>
+<rect x="327" y="202" width="17" height="17" rx="0" fill="white" stroke="#a5acbc" stroke-width="1"/>
+<text x="20" y="280" text-anchor="start" font-size="19" font-family="Georgia, DejaVu Serif, serif" fill="#202c45" font-weight="bold">Minimum: 2 visits</text>
+<text x="20" y="310" text-anchor="start" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#202c45">Each item counts only once</text>
+<text x="20" y="333" text-anchor="start" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#202c45">per visit.</text>
+<path d="M368 14 L368 337" fill="none" stroke="#c4cbd6" stroke-width="1" stroke-linejoin="round"/>
+<text x="396" y="34" text-anchor="start" font-size="21" font-family="Georgia, DejaVu Serif, serif" fill="#202c45" font-weight="bold">Which sets are frequent?</text>
+<path d="M477 188 L458 89" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round"/>
+<path d="M477 188 L655 89" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round"/>
+<path d="M655 188 L458 89" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round"/>
+<path d="M655 188 L854 89" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round"/>
+<path d="M836 188 L655 89" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round"/>
+<path d="M836 188 L854 89" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round"/>
+<path d="M655 289 L477 188" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M655 289 L655 188" fill="none" stroke="#a32723" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M655 289 L836 188" fill="none" stroke="#a5acbc" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="400.5" y="63" width="115" height="54" rx="2" fill="white" stroke="#253f78" stroke-width="1.7"/>
+<text x="458" y="85" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#253f78">Guide</text>
+<text x="458" y="109" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#253f78" font-weight="bold">5 visits</text>
+<rect x="597.5" y="63" width="115" height="54" rx="2" fill="white" stroke="#253f78" stroke-width="1.7"/>
+<text x="655" y="85" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#253f78">Pass</text>
+<text x="655" y="109" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#253f78" font-weight="bold">4 visits</text>
+<rect x="796.5" y="63" width="115" height="54" rx="2" fill="white" stroke="#253f78" stroke-width="1.7"/>
+<text x="854" y="85" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#253f78">Map</text>
+<text x="854" y="109" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#253f78" font-weight="bold">5 visits</text>
+<rect x="396" y="162" width="162" height="54" rx="2" fill="white" stroke="#253f78" stroke-width="1.7"/>
+<text x="477" y="184" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#253f78">Guide + pass</text>
+<text x="477" y="208" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#253f78" font-weight="bold">2 visits</text>
+<rect x="574" y="162" width="162" height="54" rx="2" fill="white" stroke="#a32723" stroke-width="1.7"/>
+<text x="655" y="184" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#a32723">Guide + map</text>
+<text x="655" y="208" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#a32723" font-weight="bold">0 visits</text>
+<rect x="755" y="162" width="162" height="54" rx="2" fill="white" stroke="#253f78" stroke-width="1.7"/>
+<text x="836" y="184" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#253f78">Pass + map</text>
+<text x="836" y="208" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#253f78" font-weight="bold">2 visits</text>
+<rect x="538.5" y="263" width="233" height="54" rx="2" fill="white" stroke="#a32723" stroke-width="1.7"/>
+<text x="655" y="285" text-anchor="middle" font-size="17" font-family="Georgia, DejaVu Serif, serif" fill="#a32723">Guide + pass + map</text>
+<text x="655" y="309" text-anchor="middle" font-size="17" font-family="Arial, Liberation Sans, sans-serif" fill="#a32723" font-weight="bold">Skip this set</text>
+</svg>

@@ -1,6 +1,4 @@
 export const experiences = [
- {route:'apps/unzap/',id:'unzap',title:'Unzap',category:'AI & agents',theme:'unzap',intro:'Unzap',note:'Import, inspect the branches, then test what the generated code does.'},
- {route:'apps/threadbridge/',id:'threadbridge',title:'Threadbridge',category:'Automation & systems',theme:'threadbridge',intro:'Threadbridge',note:'A delivery journal connects the two sides, including the moment a receipt goes missing.'},
  {route:'apps/workledger/',id:'workledger',title:'Workledger',category:'Automation & systems',theme:'workledger',intro:'Workledger',note:'A local workspace prototype for tasks, recorded time and an operations overview.'},
  {route:'apps/client-onboarding/',id:'onboarding',title:'First Mile',category:'Automation & systems',theme:'onboarding',intro:'First Mile',note:'Build an onboarding plan, inspect its steps and follow the local execution.'},
  {route:'playground/chess/',id:'chess',title:'Between Moves',category:'Algorithms & simulations',theme:'chess',intro:'Between Moves',note:'A quiet place to play, inspect the search and understand the engine’s choices.'},
@@ -15,8 +13,7 @@ export const experiences = [
  {route:'crash-lab/',id:'crash',title:'Crash Lab',category:'Finance & forecasting',theme:'crash',intro:'Crash Lab',note:'Market stress, historical episodes and the limits of the evidence.'},
 ];
 export const caseThemes = {
- 'workforce-platform':{title:'The workforce platform',theme:'workforce',color:'#7d9977',id:'workforce',index:'01'},
- 'ticket-sync':{title:'The conversation bridge',theme:'ticket',color:'#71a7a4',index:'02'},
+ 'ticket-sync':{title:'The conversation bridge',theme:'ticket',color:'#71a7a4',index:'01'},
  'support-monitoring':{title:'Watching the handoff',theme:'support',color:'#c69767',index:'03'},
  'usage-observability':{title:'A signal in the logs',theme:'usage',color:'#a590c2',index:'04'},
  'employee-updates':{title:'An update that reaches people',theme:'employee',color:'#7f9e8f',index:'05'},

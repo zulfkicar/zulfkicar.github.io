@@ -2,7 +2,7 @@ import {architectures} from './architecture-data.mjs?v=20261101-r9';
 import './architecture-more.mjs?v=20261101-r9';
 import {createDiagramNavigation} from './diagram-navigation.mjs?v=20261101-r9';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const media={workforce:['/assets/workforce-overview.svg','Architecture overview'],unzap:['/assets/unzap-current.jpg','Workflow review'],threadbridge:['/assets/threadbridge-current.jpg','Linked conversation'],chess:['/assets/chess-current.jpg','Game and analysis'],crash:[null,'Episode comparison']};
+const media={chess:['/assets/chess-current.jpg','Game and analysis'],crash:[null,'Episode comparison']};
 const controllers=[];
 function graphMarkup(graph,id){
  const nodes=Object.fromEntries(graph.nodes.map(node=>[node.id,node]));
