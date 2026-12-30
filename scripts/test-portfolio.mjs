@@ -11,6 +11,9 @@ const forecast = sections.find(s => s.id === 'forecast');
 const freeze = forecast.items.find(p => p.repo === 'https://github.com/zulfkicar/after-the-freeze');
 assert.equal(freeze?.open, freeze.repo + '/blob/main/AfterTheFreeze.ipynb');
 assert.equal(freeze.more, freeze.repo + '#a-commentator-has-ten-screens');
+const energy = forecast.items.find(p => p.repo === 'https://github.com/zulfkicar/household-electricity');
+assert.equal(energy?.open, energy.repo + '/blob/main/expansion/catalogue.ipynb');
+assert.equal(energy.more, energy.repo + '/blob/main/expansion/FORECAST.md');
 assert(forecast.items.some(p => p.repo.endsWith('/stock-index-forecasting') && p.open));
 const repos = new Set();
 for (const {id, items} of sections) {

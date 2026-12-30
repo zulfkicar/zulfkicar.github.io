@@ -29,6 +29,16 @@ export const sections = [
         "alt": "Of 30 teams selected, 20 solved again. Recent attempts alone would have found about 18 and solved count alone 13, averaging over ties."
       },
       {
+        "title": "Household electricity forecasting",
+        "type": "LUMS REWD-P · Energy forecasting",
+        "summary": "I tested evening demand forecasts across 59 Pakistani households in six cities. Holding out each city in turn, gradient boosting beat a seven-day baseline by 9.4% on Brier score and cut P90 shortfalls from 814 to 316 evenings.",
+        "repo": "https://github.com/zulfkicar/household-electricity",
+        "open": "https://github.com/zulfkicar/household-electricity/blob/main/expansion/catalogue.ipynb",
+        "action": "Read notebook",
+        "more": "https://github.com/zulfkicar/household-electricity/blob/main/expansion/FORECAST.md",
+        "moreLabel": "Offline forecast"
+      },
+      {
         "title": "Stock index forecasting",
         "type": "AI-341 · Deep Neural Networks",
         "summary": "I compared 19 methods on the KSE-100 and KMI-30. The best model depended on both the index and the number of days ahead.",
