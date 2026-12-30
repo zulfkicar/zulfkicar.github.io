@@ -1,58 +1,109 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="as-title as-desc">
   <title id="as-title">ICPC Author Studio LangGraph architecture</title>
-  <desc id="as-desc">Author Studio pairs a LangGraph stage owner and persistent run ledger with adversarial verification—independent oracles, counterexample reduction, and mutation matrices—requiring exact-snapshot human approval before exporting a DOMjudge ZIP.</desc>
+  <desc id="as-desc">Dark IDE schematic of ICPC Author Studio showing a LangGraph agent loop connected to package verification tools, a persistent run ledger with stale-evidence invalidation, an adversarial oracle and mutation matrix, and human-approved DOMjudge ZIP export.</desc>
   <defs>
-    <marker id="as-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="as-arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#78ddb9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="as-arr-pu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#b9a9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="as-arr-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#e9b96e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect width="660" height="412" rx="16" fill="#fcfaf2"/>
+
+  <!-- Dark IDE window matching real Author Studio theme -->
+  <rect width="660" height="412" rx="14" fill="#10151c"/>
+  <!-- Window header -->
+  <path d="M0 14 a14 14 0 0 1 14-14 h632 a14 14 0 0 1 14 14 v28 H0 z" fill="#171f2a"/>
+  <line x1="0" y1="42" x2="660" y2="42" stroke="#253141" stroke-width="1"/>
+  <text x="20" y="26" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#78ddb9">&lt;/&gt;</text>
+  <text x="50" y="26" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#e6edf5">Author Studio</text>
+  <rect x="150" y="13" width="134" height="18" rx="4" fill="#21293a"/>
+  <text x="217" y="25.5" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#b9a9ff" text-anchor="middle">LangGraph · Local</text>
+  <circle cx="622" cy="21" r="4" fill="#78ddb9"/>
+  <circle cx="636" cy="21" r="4" fill="#324154"/>
 
   <!-- Connectors -->
-  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 164 88 V 137" marker-end="url(#as-arrow)"/>
-    <path d="M 294 170 H 363" marker-end="url(#as-arrow)"/>
-    <path d="M 494 202 V 257" marker-end="url(#as-arrow)"/>
-    <path d="M 366 290 H 297" marker-end="url(#as-arrow)"/>
-    <path d="M 494 138 V 89" marker-end="url(#as-arrow)"/>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Agent <-> Tools loop -->
+    <path d="M168 158 V192" stroke="#b9a9ff" marker-end="url(#as-arr-pu)"/>
+    <path d="M214 195 V161" stroke="#b9a9ff" stroke-dasharray="4 4" marker-end="url(#as-arr-pu)"/>
+    <!-- Agent -> Ledger -->
+    <path d="M312 114 H360" stroke="#78ddb9" marker-end="url(#as-arr-em)"/>
+    <!-- Ledger -> Adversarial Verification -->
+    <path d="M492 158 V192" stroke="#78ddb9" marker-end="url(#as-arr-em)"/>
+    <!-- Adversarial -> Approval -->
+    <path d="M492 284 V315" stroke="#78ddb9" marker-end="url(#as-arr-em)"/>
+    <!-- Goal edit -> Stale invalidation -->
+    <path d="M363 348 H315" stroke="#e9b96e" stroke-dasharray="4 4" marker-end="url(#as-arr-am)"/>
   </g>
 
-  <!-- Nodes -->
-  <g stroke-width="2">
-    <rect x="36" y="38" width="258" height="50" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
-    <rect x="366" y="38" width="258" height="50" rx="10" fill="#fbf1df" stroke="#a66e22"/>
-
-    <rect x="36" y="140" width="258" height="62" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
-    <rect x="366" y="140" width="258" height="62" rx="10" fill="#ffffff" stroke="#2d3c47"/>
-
-    <rect x="366" y="260" width="258" height="62" rx="10" fill="#ffffff" stroke="#2d3c47"/>
-    <rect x="36" y="260" width="258" height="62" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+  <!-- Node 1: LangGraph Stage Owner -->
+  <g>
+    <rect x="28" y="68" width="284" height="90" rx="12" fill="#1c1931" stroke="#7a68d6" stroke-width="1.8"/>
+    <!-- Graph nodes icon -->
+    <rect x="44" y="84" width="32" height="32" rx="8" fill="#2a244a"/>
+    <circle cx="53" cy="94" r="3" fill="#b9a9ff"/>
+    <circle cx="67" cy="94" r="3" fill="#78ddb9"/>
+    <circle cx="60" cy="107" r="3" fill="#b9a9ff"/>
+    <path d="M56 94 h8 M54.5 96.5 l4 8 M65.5 96.5 l-4 8" stroke="#b9a9ff" stroke-width="1.4"/>
+    <text x="88" y="99" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="650" fill="#f2f0ff">LangGraph Stage Owner</text>
+    <text x="88" y="118" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#bdb5e8">Collaborate · Investigate · Edit · Review</text>
+    <text x="44" y="144" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#9a8fd4">scoped grants · budgeted turns</text>
   </g>
 
-  <!-- Labels -->
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
-    <text x="165" y="68" font-size="15.5" font-weight="600">Problem Statement &amp; Generators</text>
-    <text x="495" y="68" font-size="15" font-weight="600" fill="#734810">Stale-Evidence Invalidation</text>
+  <!-- Node 2: Scoped Tool Belt -->
+  <g>
+    <rect x="28" y="195" width="284" height="89" rx="12" fill="#151d28" stroke="#304157" stroke-width="1.5"/>
+    <text x="44" y="217" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#8ca3bc">AGENT TOOL BELT</text>
+    <!-- Tool pills -->
+    <rect x="44" y="227" width="116" height="20" rx="5" fill="#1e2a39"/><text x="102" y="240.5" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d3e0ee" text-anchor="middle">build_answers</text>
+    <rect x="168" y="227" width="128" height="20" rx="5" fill="#1e2a39"/><text x="232" y="240.5" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d3e0ee" text-anchor="middle">measure_limits</text>
+    <rect x="44" y="254" width="124" height="20" rx="5" fill="#1e2a39"/><text x="106" y="267.5" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#78ddb9" text-anchor="middle">verify_package</text>
+    <rect x="176" y="254" width="120" height="20" rx="5" fill="#1e2a39"/><text x="236" y="267.5" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#d3e0ee" text-anchor="middle">export_package</text>
+  </g>
 
-    <text x="165" y="166" font-size="15.5" font-weight="600" fill="#095645">LangGraph Stage Owner</text>
-    <text x="165" y="187" font-size="12.5" fill="#2d6356">Collaborate · Investigate · Edit · Review</text>
+  <!-- Node 3: Run Ledger & Checkpoints -->
+  <g>
+    <rect x="363" y="68" width="269" height="90" rx="12" fill="#151d28" stroke="#304157" stroke-width="1.5"/>
+    <!-- Ledger cylinder icon -->
+    <rect x="378" y="84" width="32" height="32" rx="8" fill="#1d2b3b"/>
+    <rect x="386" y="90" width="16" height="20" rx="2.5" fill="none" stroke="#78ddb9" stroke-width="1.5"/>
+    <path d="M390 96 h8 M390 100.5 h8 M390 105 h5" stroke="#78ddb9" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="422" y="99" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="650" fill="#eef4fb">Run Ledger &amp; State</text>
+    <text x="422" y="118" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#97adc6">Receipts, hashes &amp; turn history</text>
+    <text x="378" y="144" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#e9b96e">auto-invalidates stale evidence</text>
+  </g>
 
-    <text x="495" y="166" font-size="15.5" font-weight="600">Run Ledger &amp; Checkpoints</text>
-    <text x="495" y="187" font-size="12.5" fill="#4f606c">Inbox, receipts &amp; revision hashes</text>
+  <!-- Node 4: Adversarial Verification -->
+  <g>
+    <rect x="363" y="195" width="269" height="89" rx="12" fill="#162827" stroke="#2c826f" stroke-width="1.7"/>
+    <!-- Check / matrix icon -->
+    <rect x="378" y="211" width="32" height="32" rx="8" fill="#1d3d37"/>
+    <rect x="384" y="217" width="8" height="8" rx="1.5" fill="#78ddb9"/>
+    <rect x="396" y="217" width="8" height="8" rx="1.5" fill="#e9b96e"/>
+    <rect x="384" y="229" width="8" height="8" rx="1.5" fill="#e9b96e"/>
+    <rect x="396" y="229" width="8" height="8" rx="1.5" fill="#78ddb9"/>
+    <text x="422" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="650" fill="#e8fbf3">Adversarial Verification</text>
+    <text x="422" y="245" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#90d6be">Independent oracle · Mutation matrix</text>
+    <text x="378" y="271" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#6bc7a7">counterexample reduction · diff checks</text>
+  </g>
 
-    <text x="495" y="286" font-size="15.5" font-weight="600">Adversarial Verification</text>
-    <text x="495" y="307" font-size="12.5" fill="#4f606c">Independent oracle · Mutation matrix</text>
+  <!-- Bottom right: Human Approval -> DOMjudge ZIP -->
+  <g>
+    <rect x="363" y="318" width="269" height="62" rx="12" fill="#12302a" stroke="#45b592" stroke-width="1.8"/>
+    <circle cx="390" cy="349" r="12" fill="#45b592"/>
+    <path d="M384.5 349 l4 4 7-8" fill="none" stroke="#0d1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="414" y="345" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#eefbf6">Human-Approved ZIP</text>
+    <text x="414" y="364" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#89dec1">exact-snapshot DOMjudge export</text>
+  </g>
 
-    <text x="165" y="286" font-size="15.5" font-weight="600" fill="#095645">Human Approval → DOMjudge ZIP</text>
-    <text x="165" y="307" font-size="12.5" fill="#2d6356">Exact-snapshot verified export</text>
-
-    <g font-size="12.5" font-weight="500" fill="#4f606c">
-      <text x="330" y="160">state</text>
-      <text x="536" y="118">goal edit</text>
-      <text x="532" y="234">test cases</text>
-      <text x="330" y="280">verified</text>
-    </g>
-
-    <text x="330" y="372" font-size="13" fill="#4f606c">ICPC problem-authoring workspace · Local verifier &amp; agentic investigation stages</text>
+  <!-- Bottom left: Stale guard pill -->
+  <g>
+    <rect x="28" y="318" width="284" height="62" rx="12" fill="#251f15" stroke="#9e742c" stroke-width="1.5"/>
+    <text x="44" y="344" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#f7e2bc">Edit After Verify?</text>
+    <text x="44" y="364" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#d3b279">Hash mismatch forces fresh re-check</text>
   </g>
 </svg>

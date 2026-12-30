@@ -1,66 +1,116 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="500" viewBox="0 0 660 500" role="img" aria-labelledby="dr-title dr-desc">
-  <title id="dr-title">Bounded Historical Data Repair pipeline</title>
-  <desc id="dr-desc">A gap census feeds a per-day plan gate that halts any day exceeding expected deletion bounds. Approved days take pre-image JSON snapshots and run exact-tuple deduplication before a conservative identity-resolution ladder that leaves collisions untouched, followed by parity-checked link repair and re-census verification.</desc>
+  <title id="dr-title">Bounded Historical Data Repair Engine</title>
+  <desc id="dr-desc">Visual telemetry showing 37.4% of tracked hours recovered across 193 days via a bounded Plan, Review, Execute, Verify pipeline with per-day anomaly halts, pre-image snapshots, exact deduplication, a conservative identity ladder, and re-census verification.</desc>
   <defs>
-    <marker id="dr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="dr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#42525e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="dr-arr-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#b5711d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect width="660" height="500" rx="18" fill="#fcfaf2"/>
+
+  <!-- Warm ivory editorial background -->
+  <rect width="660" height="500" rx="16" fill="#faf7f0"/>
+
+  <!-- Top telemetry summary banner -->
+  <rect x="26" y="22" width="608" height="74" rx="12" fill="#ffffff" stroke="#e4dfd2" stroke-width="1.5"/>
+  <text x="44" y="46" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#8b5a19" letter-spacing="0.5">2026 GAP CENSUS · 193 DAYS · 95,636 ACTIVITY ROWS</text>
+  <text x="44" y="69" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#1b2a36">37.4% tracked hours unrolled before remediation</text>
+  <!-- Mini recovery bar -->
+  <rect x="44" y="78" width="572" height="8" rx="4" fill="#ece7dc"/>
+  <rect x="44" y="78" width="358" height="8" rx="4" fill="#0d7a61"/>
+  <rect x="404" y="78" width="212" height="8" rx="4" fill="#d98a2b"/>
+  <text x="616" y="69" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#0d7a61" text-anchor="end">62.6% rolled · 37.4% gap</text>
 
   <!-- Connectors -->
-  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 224 76 V 101" marker-end="url(#dr-arrow)"/>
-    <path d="M 314 142 H 433" marker-end="url(#dr-arrow)"/>
-    <path d="M 224 180 V 215" marker-end="url(#dr-arrow)"/>
-    <path d="M 224 266 V 293" marker-end="url(#dr-arrow)"/>
-    <path d="M 314 334 H 433" marker-end="url(#dr-arrow)"/>
-    <path d="M 224 372 V 407" marker-end="url(#dr-arrow)"/>
-    <path d="M 342 436 H 433" marker-end="url(#dr-arrow)"/>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M210 176 V206" stroke="#42525e" marker-end="url(#dr-arr)"/>
+    <path d="M376 146 H429" stroke="#b5711d" marker-end="url(#dr-arr-am)"/>
+    <path d="M210 278 V308" stroke="#42525e" marker-end="url(#dr-arr)"/>
+    <path d="M376 346 H429" stroke="#b5711d" marker-end="url(#dr-arr-am)"/>
+    <path d="M210 384 V412" stroke="#42525e" marker-end="url(#dr-arr)"/>
+    <path d="M376 446 H429" stroke="#42525e" marker-end="url(#dr-arr)"/>
   </g>
 
-  <!-- Nodes -->
-  <g stroke-width="2">
-    <rect x="106" y="30" width="236" height="46" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
-    <polygon points="224,104 314,142 224,180 134,142" fill="#ffffff" stroke="#2d3c47" stroke-linejoin="round"/>
-    <rect x="436" y="119" width="188" height="46" rx="10" fill="#fbf1df" stroke="#a66e22"/>
-
-    <rect x="106" y="218" width="236" height="48" rx="10" fill="#ffffff" stroke="#2d3c47"/>
-    <polygon points="224,296 314,334 224,372 134,334" fill="#ffffff" stroke="#2d3c47" stroke-linejoin="round"/>
-    <rect x="436" y="311" width="188" height="46" rx="10" fill="#fbf1df" stroke="#a66e22"/>
-
-    <rect x="106" y="410" width="236" height="52" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
-    <rect x="436" y="413" width="188" height="46" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+  <!-- Step 1: Plan & Blast-Radius Gate -->
+  <g>
+    <rect x="34" y="116" width="342" height="60" rx="11" fill="#ffffff" stroke="#31414e" stroke-width="1.6"/>
+    <rect x="48" y="130" width="32" height="32" rx="8" fill="#eef2f6"/>
+    <!-- Gauge icon -->
+    <path d="M55 151 a9 9 0 0 1 18 0" fill="none" stroke="#31414e" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M64 151 l5-6" stroke="#b5711d" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="64" cy="151" r="2" fill="#31414e"/>
+    <text x="92" y="144" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#182934">1. Day-Scoped Plan &amp; Bound Gate</text>
+    <text x="92" y="163" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#556573">Dry-run counts checked vs. census (+10% cap)</text>
   </g>
 
-  <!-- Labels -->
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
-    <text x="224" y="58" font-size="16" font-weight="600">Gap Census vs. Ground Truth</text>
+  <!-- Halt box 1 -->
+  <g>
+    <rect x="432" y="118" width="194" height="56" rx="11" fill="#fdf1df" stroke="#b5711d" stroke-width="1.6"/>
+    <!-- Octagon stop icon -->
+    <polygon points="452,135 460,135 465,140 465,148 460,153 452,153 447,148 447,140" fill="none" stroke="#b5711d" stroke-width="1.7"/>
+    <path d="M456 140 v5 M456 148.5 v0.5" stroke="#b5711d" stroke-width="2" stroke-linecap="round"/>
+    <text x="476" y="144" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#7d4a0c">Halt Day &amp; Report</text>
+    <text x="476" y="161" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#9a6320">never force writes</text>
+  </g>
 
-    <text x="224" y="138" font-size="15" font-weight="600">Within</text>
-    <text x="224" y="157" font-size="15" font-weight="600">Day Bound?</text>
+  <!-- Step 2: Snapshot & Exact-Tuple Dedupe -->
+  <g>
+    <rect x="34" y="210" width="342" height="68" rx="11" fill="#ffffff" stroke="#31414e" stroke-width="1.6"/>
+    <rect x="48" y="228" width="32" height="32" rx="8" fill="#eef2f6"/>
+    <!-- Stacked layers snapshot icon -->
+    <path d="M64 235 l10 4.5 -10 4.5 -10-4.5 z" fill="none" stroke="#31414e" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M54 244.5 l10 4.5 10-4.5 M54 249.5 l10 4.5 10-4.5" fill="none" stroke="#31414e" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="92" y="238" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#182934">2. Pre-Image Snapshot &amp; Dedupe</text>
+    <text x="92" y="257" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#556573">Export full row JSON · Remove exact duplicates first</text>
+  </g>
 
-    <text x="530" y="147" font-size="15" font-weight="600" fill="#734810">Halt Day &amp; Report</text>
+  <!-- Step 3: Conservative Identity Ladder -->
+  <g>
+    <rect x="34" y="312" width="342" height="72" rx="11" fill="#ffffff" stroke="#31414e" stroke-width="1.6"/>
+    <rect x="48" y="332" width="32" height="32" rx="8" fill="#eef2f6"/>
+    <!-- Ladder / person link icon -->
+    <circle cx="64" cy="342" r="3.8" fill="none" stroke="#31414e" stroke-width="1.6"/>
+    <path d="M56 355 c0-4 3.6-6.5 8-6.5 s8 2.5 8 6.5" fill="none" stroke="#31414e" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="92" y="340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#182934">3. Conservative Identity Ladder</text>
+    <text x="92" y="359" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#556573">Link → Unique Name → External ID → Alias Map</text>
+    <text x="92" y="375" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#6b7a87">session timestamps untouched</text>
+  </g>
 
-    <text x="224" y="247" font-size="15.5" font-weight="600">Snapshot &amp; Exact Dedupe</text>
+  <!-- Halt box 2: Collision -->
+  <g>
+    <rect x="432" y="318" width="194" height="56" rx="11" fill="#fdf1df" stroke="#b5711d" stroke-width="1.6"/>
+    <!-- Question / quarantine icon -->
+    <circle cx="456" cy="346" r="9.5" fill="none" stroke="#b5711d" stroke-width="1.7"/>
+    <text x="456" y="351" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#b5711d" text-anchor="middle">?</text>
+    <text x="476" y="343" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#7d4a0c">Leave Untouched</text>
+    <text x="476" y="360" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#9a6320">reject collisions</text>
+  </g>
 
-    <text x="224" y="330" font-size="15" font-weight="600">Unique</text>
-    <text x="224" y="349" font-size="15" font-weight="600">Identity?</text>
+  <!-- Step 4: Link Repair & Backfill -->
+  <g>
+    <rect x="34" y="416" width="342" height="60" rx="11" fill="#e6f4ee" stroke="#0d7a61" stroke-width="1.8"/>
+    <rect x="48" y="430" width="32" height="32" rx="8" fill="#cdeadd"/>
+    <!-- Link chain icon -->
+    <path d="M59 450 l-2 2 a4 4 0 0 1 -5.6-5.6 l3-3 a4 4 0 0 1 5.6 0 M69 442 l2-2 a4 4 0 0 1 5.6 5.6 l-3 3 a4 4 0 0 1 -5.6 0 M61 449 l6-6" fill="none" stroke="#0d7a61" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="92" y="443" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#095645">4. Link Repair &amp; Fill-If-Empty</text>
+    <text x="92" y="462" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#2c6658">Parity rehearsal ≥95% match before live run</text>
+  </g>
 
-    <text x="530" y="339" font-size="15" font-weight="600" fill="#734810">Leave Untouched</text>
+  <!-- Verify badge -->
+  <g>
+    <rect x="432" y="418" width="194" height="56" rx="11" fill="#e6f4ee" stroke="#0d7a61" stroke-width="1.8"/>
+    <circle cx="456" cy="446" r="10" fill="#0d7a61"/>
+    <path d="M451 446 l3.5 3.5 6.5-7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="476" y="443" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="650" fill="#095645">Re-Census Verify</text>
+    <text x="476" y="460" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#2c6658">idempotent · audited</text>
+  </g>
 
-    <text x="224" y="433" font-size="15.5" font-weight="600" fill="#095645">Link Repair &amp; Backfill</text>
-    <text x="224" y="452" font-size="12.5" fill="#2d6356">Parity check · Fill-if-empty</text>
-
-    <text x="530" y="441" font-size="15" font-weight="600" fill="#095645">Re-Census Verify</text>
-
-    <!-- Branch annotations -->
-    <g font-size="13" font-weight="500" fill="#4f606c">
-      <text x="374" y="132">&gt;10% anomaly</text>
-      <text x="246" y="202">yes</text>
-      <text x="374" y="324">collision</text>
-      <text x="246" y="394">yes</text>
-      <text x="389" y="426">audit</text>
-    </g>
+  <!-- Edge labels -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle">
+    <text x="403" y="137" fill="#b5711d">&gt;10%</text>
+    <text x="403" y="337" fill="#b5711d">ambig</text>
+    <text x="403" y="437" fill="#0d7a61">audit</text>
   </g>
 </svg>

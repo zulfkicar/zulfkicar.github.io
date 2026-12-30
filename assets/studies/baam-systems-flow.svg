@@ -1,53 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="412" viewBox="0 0 660 412" role="img" aria-labelledby="bm-title bm-desc">
   <title id="bm-title">Production automation and monitoring systems at Baam</title>
-  <desc id="bm-desc">Cloudflare Workers, Durable Objects, SQLite checkpoints, and TiDB SQL aggregation power bidirectional ticket synchronization, delayed acknowledgement checks, monthly reconciliation audits, and activity analytics.</desc>
+  <desc id="bm-desc">Cloudflare Workers, per-message Durable Objects, SQLite checkpointed reconciliation audits, and TiDB SQL activity analytics replacing Zapier workflows to cut billable tasks by 50% and save over $25,000 per year.</desc>
   <defs>
-    <marker id="bm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#354652" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <marker id="bm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#425569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect width="660" height="412" rx="16" fill="#fcfaf2"/>
+
+  <!-- Crisp cool-slate canvas -->
+  <rect width="660" height="412" rx="14" fill="#f5f8fc"/>
+
+  <!-- Impact KPI strip at top -->
+  <rect x="24" y="22" width="612" height="58" rx="12" fill="#ffffff" stroke="#d9e2ec" stroke-width="1.5"/>
+  <rect x="38" y="34" width="170" height="34" rx="8" fill="#e6f5ee"/>
+  <text x="123" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0b6b53" text-anchor="middle">−50% Zapier Tasks</text>
+  <rect x="220" y="34" width="194" height="34" rx="8" fill="#e6f5ee"/>
+  <text x="317" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#0b6b53" text-anchor="middle">$25,000+ Task Savings</text>
+  <rect x="426" y="34" width="196" height="34" rx="8" fill="#eef2fa"/>
+  <text x="524" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#324a78" text-anchor="middle">7 Architecture Studies</text>
 
   <!-- Connectors -->
-  <g fill="none" stroke="#354652" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 218 118 H 265" marker-end="url(#bm-arrow)"/>
-    <path d="M 412 118 H 459" marker-end="url(#bm-arrow)"/>
-    <path d="M 338 158 V 211" marker-end="url(#bm-arrow)"/>
-    <path d="M 218 254 H 265" marker-end="url(#bm-arrow)"/>
-    <path d="M 412 254 H 459" marker-end="url(#bm-arrow)"/>
+  <g fill="none" stroke="#425569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M214 148 H253" marker-end="url(#bm-arr)"/>
+    <path d="M407 148 H446" marker-end="url(#bm-arr)"/>
+    <path d="M330 190 V233" marker-end="url(#bm-arr)"/>
+    <path d="M214 278 H253" marker-end="url(#bm-arr)"/>
+    <path d="M407 278 H446" marker-end="url(#bm-arr)"/>
   </g>
 
-  <!-- Nodes -->
-  <g stroke-width="2">
-    <rect x="42" y="84" width="176" height="68" rx="10" fill="#f3efe3" stroke="#2d3c47"/>
-    <rect x="268" y="84" width="144" height="68" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
-    <rect x="462" y="84" width="156" height="68" rx="10" fill="#ffffff" stroke="#2d3c47"/>
-
-    <rect x="42" y="216" width="176" height="72" rx="10" fill="#fbf1df" stroke="#a66e22"/>
-    <rect x="268" y="216" width="144" height="72" rx="10" fill="#ffffff" stroke="#2d3c47"/>
-    <rect x="462" y="216" width="156" height="72" rx="10" fill="#e6f4ee" stroke="#0b775f"/>
+  <!-- Row 1: Slack -> Workers + DO -> Tickets & Airtable -->
+  <g>
+    <rect x="26" y="106" width="188" height="84" rx="12" fill="#ffffff" stroke="#cdd8e5" stroke-width="1.5"/>
+    <!-- Slack # icon -->
+    <rect x="40" y="120" width="28" height="28" rx="7" fill="#efeaff"/>
+    <text x="54" y="140" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#5e46b8" text-anchor="middle">#</text>
+    <text x="78" y="138" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#182635">Slack Events</text>
+    <text x="40" y="172" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#566779">Threads · Reactions · Intake</text>
   </g>
 
-  <!-- Labels -->
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" fill="#182934" text-anchor="middle">
-    <text x="130" y="114" font-size="15" font-weight="600">Slack &amp; Webhooks</text>
-    <text x="130" y="135" font-size="12" fill="#4f606c">Threads · Reactions</text>
-
-    <text x="340" y="114" font-size="15" font-weight="600" fill="#095645">Workers + DO</text>
-    <text x="340" y="135" font-size="12" fill="#2d6356">Delayed alarms</text>
-
-    <text x="540" y="114" font-size="15" font-weight="600">Tickets &amp; Airtable</text>
-    <text x="540" y="135" font-size="12" fill="#4f606c">Two-way sync</text>
-
-    <text x="130" y="248" font-size="14.5" font-weight="600" fill="#734810">Resumable Audits</text>
-    <text x="130" y="269" font-size="12" fill="#82561c">SQLite checkpoints</text>
-
-    <text x="340" y="248" font-size="14.5" font-weight="600">TiDB SQL Logs</text>
-    <text x="340" y="269" font-size="12" fill="#4f606c">Actions vs. polling</text>
-
-    <text x="540" y="248" font-size="14.5" font-weight="600" fill="#095645">50% Fewer Tasks</text>
-    <text x="540" y="269" font-size="12" fill="#2d6356">$25k+ saved / yr</text>
-
-    <text x="330" y="356" font-size="13" fill="#4f606c">7 sanitized architecture case studies · Sync, reconciliation, alerting &amp; analytics</text>
+  <g>
+    <rect x="256" y="106" width="151" height="84" rx="12" fill="#e8f5ef" stroke="#188469" stroke-width="1.7"/>
+    <!-- Edge bolt icon -->
+    <rect x="270" y="120" width="28" height="28" rx="7" fill="#c9eadc"/>
+    <path d="M286 125 l-7 9 h5 l-2 9 7-9 h-5 z" fill="#0d7259"/>
+    <text x="306" y="138" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="650" fill="#095645">Workers</text>
+    <text x="270" y="172" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#2c6658">Durable Object timers</text>
   </g>
+
+  <g>
+    <rect x="449" y="106" width="185" height="84" rx="12" fill="#ffffff" stroke="#cdd8e5" stroke-width="1.5"/>
+    <!-- Sync arrows icon -->
+    <rect x="463" y="120" width="28" height="28" rx="7" fill="#eaf1fb"/>
+    <path d="M470 131 h14 M480 127 l4 4 -4 4 M484 138 h-14 M474 134 l-4 4 4 4" fill="none" stroke="#315896" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="500" y="138" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#182635">Tickets &amp; Sync</text>
+    <text x="463" y="172" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#566779">Two-way links + Airtable</text>
+  </g>
+
+  <!-- Row 2: Resumable Audits -> TiDB SQL -> Scorecards -->
+  <g>
+    <rect x="26" y="236" width="188" height="86" rx="12" fill="#fdf4e3" stroke="#b97b22" stroke-width="1.6"/>
+    <!-- Clock / checkpoint icon -->
+    <rect x="40" y="250" width="28" height="28" rx="7" fill="#f7e2be"/>
+    <circle cx="54" cy="264" r="8" fill="none" stroke="#8a560e" stroke-width="1.6"/>
+    <path d="M54 259.5 v4.5 l3.5 2" fill="none" stroke="#8a560e" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="78" y="268" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="650" fill="#74460a">Resumable Audits</text>
+    <text x="40" y="302" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#8d5d1a">SQLite cursors across alarms</text>
+  </g>
+
+  <g>
+    <rect x="256" y="236" width="151" height="86" rx="12" fill="#ffffff" stroke="#cdd8e5" stroke-width="1.5"/>
+    <!-- Bar chart icon -->
+    <rect x="270" y="250" width="28" height="28" rx="7" fill="#eef2fa"/>
+    <rect x="275" y="265" width="4" height="8" rx="1" fill="#466396"/>
+    <rect x="282" y="260" width="4" height="13" rx="1" fill="#466396"/>
+    <rect x="289" y="255" width="4" height="18" rx="1" fill="#188469"/>
+    <text x="306" y="268" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="650" fill="#182635">TiDB SQL</text>
+    <text x="270" y="302" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#566779">Actions vs. polling</text>
+  </g>
+
+  <g>
+    <rect x="449" y="236" width="185" height="86" rx="12" fill="#ffffff" stroke="#cdd8e5" stroke-width="1.5"/>
+    <!-- Check / report icon -->
+    <rect x="463" y="250" width="28" height="28" rx="7" fill="#e6f5ee"/>
+    <path d="M471 264 l4 4 8-8" fill="none" stroke="#0d7259" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="500" y="268" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" font-weight="650" fill="#182635">Ops Scorecards</text>
+    <text x="463" y="302" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#566779">Archived KV evidence &amp; CSV</text>
+  </g>
+
+  <text x="330" y="374" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" fill="#566779" text-anchor="middle">Sanitized production case studies · Sync, delayed checks, reconciliation &amp; activity reporting</text>
 </svg>
